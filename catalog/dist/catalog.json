@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:35:59Z",
+  "generated_at": "2026-12-30T20:52:09Z",
   "source_repo": "BazRIR/bazr",
   "categories": [
     {
@@ -52,6 +52,36 @@
         "video",
         "4k",
         "tv"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "termux",
+      "name_fa": "ترمکس (Termux)",
+      "name_en": "Termux",
+      "repo": "termux/termux-app",
+      "package_name": "com.termux",
+      "category": "tools",
+      "description_fa": "شبیه‌ساز ترمینال و محیط لینوکس قدرتمند و اوپن‌سورس برای کاربران حرفه‌ای و مدیریت اندروید باکس.",
+      "description_en": "Open-source terminal emulator and Linux environment app for Android.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "termux",
+        "name": "termux",
+        "avatar_url": null,
+        "html_url": "https://github.com/termux",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "terminal",
+        "linux",
+        "ssh",
+        "developer"
       ],
       "latest_release": null
     },
@@ -146,6 +176,36 @@
       "latest_release": null
     },
     {
+      "id": "moonlight",
+      "name_fa": "مون‌لایت (Moonlight)",
+      "name_en": "Moonlight Game Streaming",
+      "repo": "moonlight-stream/moonlight-android",
+      "package_name": "com.limelight",
+      "category": "games",
+      "description_fa": "استریم بازی‌های کامپیوتر روی تلویزیون و اندروید باکس با کیفیت بالا، تأخیر بسیار کم و پشتیبانی کامل از دسته بازی.",
+      "description_en": "Open-source GameStream client for streaming PC games to Android TV devices.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "moonlight-stream",
+        "name": "moonlight-stream",
+        "avatar_url": null,
+        "html_url": "https://github.com/moonlight-stream",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "gaming",
+        "streaming",
+        "gamepad",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
       "id": "vlc",
       "name_fa": "وی‌ال‌سی (VLC)",
       "name_en": "VLC for Android",
@@ -172,6 +232,66 @@
         "video",
         "audio",
         "subtitle"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "v2rayng",
+      "name_fa": "وی‌تو‌ری ان‌جی (v2rayNG)",
+      "name_en": "v2rayNG",
+      "repo": "2dust/v2rayNG",
+      "package_name": "com.v2ray.ang",
+      "category": "browser_network",
+      "description_fa": "کلاینت محبوب و اوپن‌سورس شبکه و پراکسی با پشتیبانی از Xray و V2Ray مناسب اندروید و اندروید باکس.",
+      "description_en": "Popular open-source V2Ray and Xray client for Android.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "2dust",
+        "name": "2dust",
+        "avatar_url": null,
+        "html_url": "https://github.com/2dust",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "network",
+        "proxy",
+        "xray",
+        "v2ray"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "obtainium",
+      "name_fa": "ابتینیوم (Obtainium)",
+      "name_en": "Obtainium",
+      "repo": "ImranR98/Obtainium",
+      "package_name": "dev.imranr.obtainium",
+      "category": "tools",
+      "description_fa": "دریافت و به‌روزرسانی مستقیم اپلیکیشن‌های اندروید از گیت‌هاب و سایر منابع اوپن‌سورس.",
+      "description_en": "Get Android app updates straight from the source repositories.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "ImranR98",
+        "name": "ImranR98",
+        "avatar_url": null,
+        "html_url": "https://github.com/ImranR98",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "updater",
+        "github",
+        "open-source",
+        "utility"
       ],
       "latest_release": null
     },
@@ -206,6 +326,66 @@
       "latest_release": null
     },
     {
+      "id": "mpv-android",
+      "name_fa": "ام‌پی‌وی (mpv-android)",
+      "name_en": "mpv-android",
+      "repo": "mpv-android/mpv-android",
+      "package_name": "is.xyz.mpv",
+      "category": "media",
+      "description_fa": "پخش‌کننده بسیار سبک و قدرتمند ویدیو مبتنی بر libmpv با رندرینگ دقیق و پشتیبانی از فرمت‌های حرفه‌ای.",
+      "description_en": "Video player for Android based on libmpv.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "mpv-android",
+        "name": "mpv-android",
+        "avatar_url": null,
+        "html_url": "https://github.com/mpv-android",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "player",
+        "video",
+        "mpv",
+        "codecs"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "tailscale",
+      "name_fa": "تیل‌اسکیل (Tailscale)",
+      "name_en": "Tailscale",
+      "repo": "tailscale/tailscale-android",
+      "package_name": "com.tailscale.ipn",
+      "category": "browser_network",
+      "description_fa": "اتصال امن و آسان بین اندروید باکس، سرور خانگی (مثل Jellyfin) و سایر دستگاه‌های شما بر بستر WireGuard.",
+      "description_en": "Zero-config private mesh VPN client based on WireGuard.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "tailscale",
+        "name": "tailscale",
+        "avatar_url": null,
+        "html_url": "https://github.com/tailscale",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "network",
+        "vpn",
+        "wireguard",
+        "homelab"
+      ],
+      "latest_release": null
+    },
+    {
       "id": "retroarch",
       "name_fa": "رتروآرچ",
       "name_en": "RetroArch",
@@ -232,6 +412,66 @@
         "retro",
         "gaming",
         "gamepad"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "libretube",
+      "name_fa": "لیبرتیوب (LibreTube)",
+      "name_en": "LibreTube",
+      "repo": "libre-tube/LibreTube",
+      "package_name": "com.github.libretube",
+      "category": "media",
+      "description_fa": "کلاینت جایگزین، مدرن و حریم‌خصوصی‌محور برای تماشای یوتیوب بدون تبلیغات و ردیابی.",
+      "description_en": "Alternative privacy-focused YouTube frontend for Android.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "libre-tube",
+        "name": "libre-tube",
+        "avatar_url": null,
+        "html_url": "https://github.com/libre-tube",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "youtube",
+        "video",
+        "privacy",
+        "streaming"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "material-files",
+      "name_fa": "متریال فایلز",
+      "name_en": "Material Files",
+      "repo": "zhanghai/MaterialFiles",
+      "package_name": "me.zhanghai.android.files",
+      "category": "tools",
+      "description_fa": "مدیر فایل سبک، سریع و اوپن‌سورس با پشتیبانی از FTP، SMB و SFTP برای دسترسی به فایل‌های شبکه روی باکس.",
+      "description_en": "Open-source Material Design file manager supporting FTP, SMB, and SFTP.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "zhanghai",
+        "name": "zhanghai",
+        "avatar_url": null,
+        "html_url": "https://github.com/zhanghai",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "files",
+        "smb",
+        "ftp",
+        "manager"
       ],
       "latest_release": null
     },

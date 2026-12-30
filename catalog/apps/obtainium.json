@@ -1,0 +1,12 @@
+{
+  "id": "obtainium",
+  "name_fa": "ابتینیوم (Obtainium)",
+  "name_en": "Obtainium",
+  "repo": "ImranR98/Obtainium",
+  "package_name": "dev.imranr.obtainium",
+  "category": "tools",
+  "description_fa": "دریافت و به‌روزرسانی مستقیم اپلیکیشن‌های اندروید از گیت‌هاب و سایر منابع اوپن‌سورس.",
+  "description_en": "Get Android app updates straight from the source repositories.",
+  "featured": false,
+  "tags": ["updater", "github", "open-source", "utility"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "tailscale",
+  "name_fa": "تیل‌اسکیل (Tailscale)",
+  "name_en": "Tailscale",
+  "repo": "tailscale/tailscale-android",
+  "package_name": "com.tailscale.ipn",
+  "category": "browser_network",
+  "description_fa": "اتصال امن و آسان بین اندروید باکس، سرور خانگی (مثل Jellyfin) و سایر دستگاه‌های شما بر بستر WireGuard.",
+  "description_en": "Zero-config private mesh VPN client based on WireGuard.",
+  "featured": false,
+  "tags": ["network", "vpn", "wireguard", "homelab"]
+}

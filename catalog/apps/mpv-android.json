@@ -1,0 +1,12 @@
+{
+  "id": "mpv-android",
+  "name_fa": "ام‌پی‌وی (mpv-android)",
+  "name_en": "mpv-android",
+  "repo": "mpv-android/mpv-android",
+  "package_name": "is.xyz.mpv",
+  "category": "media",
+  "description_fa": "پخش‌کننده بسیار سبک و قدرتمند ویدیو مبتنی بر libmpv با رندرینگ دقیق و پشتیبانی از فرمت‌های حرفه‌ای.",
+  "description_en": "Video player for Android based on libmpv.",
+  "featured": false,
+  "tags": ["player", "video", "mpv", "codecs"]
+}

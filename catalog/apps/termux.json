@@ -1,0 +1,12 @@
+{
+  "id": "termux",
+  "name_fa": "ترمکس (Termux)",
+  "name_en": "Termux",
+  "repo": "termux/termux-app",
+  "package_name": "com.termux",
+  "category": "tools",
+  "description_fa": "شبیه‌ساز ترمینال و محیط لینوکس قدرتمند و اوپن‌سورس برای کاربران حرفه‌ای و مدیریت اندروید باکس.",
+  "description_en": "Open-source terminal emulator and Linux environment app for Android.",
+  "featured": true,
+  "tags": ["terminal", "linux", "ssh", "developer"]
+}

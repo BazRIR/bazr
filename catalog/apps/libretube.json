@@ -1,0 +1,12 @@
+{
+  "id": "libretube",
+  "name_fa": "لیبرتیوب (LibreTube)",
+  "name_en": "LibreTube",
+  "repo": "libre-tube/LibreTube",
+  "package_name": "com.github.libretube",
+  "category": "media",
+  "description_fa": "کلاینت جایگزین، مدرن و حریم‌خصوصی‌محور برای تماشای یوتیوب بدون تبلیغات و ردیابی.",
+  "description_en": "Alternative privacy-focused YouTube frontend for Android.",
+  "featured": false,
+  "tags": ["youtube", "video", "privacy", "streaming"]
+}

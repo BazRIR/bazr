@@ -1,0 +1,12 @@
+{
+  "id": "moonlight",
+  "name_fa": "مون‌لایت (Moonlight)",
+  "name_en": "Moonlight Game Streaming",
+  "repo": "moonlight-stream/moonlight-android",
+  "package_name": "com.limelight",
+  "category": "games",
+  "description_fa": "استریم بازی‌های کامپیوتر روی تلویزیون و اندروید باکس با کیفیت بالا، تأخیر بسیار کم و پشتیبانی کامل از دسته بازی.",
+  "description_en": "Open-source GameStream client for streaming PC games to Android TV devices.",
+  "featured": true,
+  "tags": ["gaming", "streaming", "gamepad", "tv"]
+}

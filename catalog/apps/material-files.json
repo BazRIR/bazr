@@ -1,0 +1,12 @@
+{
+  "id": "material-files",
+  "name_fa": "متریال فایلز",
+  "name_en": "Material Files",
+  "repo": "zhanghai/MaterialFiles",
+  "package_name": "me.zhanghai.android.files",
+  "category": "tools",
+  "description_fa": "مدیر فایل سبک، سریع و اوپن‌سورس با پشتیبانی از FTP، SMB و SFTP برای دسترسی به فایل‌های شبکه روی باکس.",
+  "description_en": "Open-source Material Design file manager supporting FTP, SMB, and SFTP.",
+  "featured": false,
+  "tags": ["files", "smb", "ftp", "manager"]
+}

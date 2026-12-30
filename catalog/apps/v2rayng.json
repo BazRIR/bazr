@@ -1,0 +1,12 @@
+{
+  "id": "v2rayng",
+  "name_fa": "وی‌تو‌ری ان‌جی (v2rayNG)",
+  "name_en": "v2rayNG",
+  "repo": "2dust/v2rayNG",
+  "package_name": "com.v2ray.ang",
+  "category": "browser_network",
+  "description_fa": "کلاینت محبوب و اوپن‌سورس شبکه و پراکسی با پشتیبانی از Xray و V2Ray مناسب اندروید و اندروید باکس.",
+  "description_en": "Popular open-source V2Ray and Xray client for Android.",
+  "featured": true,
+  "tags": ["network", "proxy", "xray", "v2ray"]
+}
