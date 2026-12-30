@@ -45,7 +45,7 @@
 - **GitHub Actions** + **GitHub Pages** + **GitHub Issue Forms**
 
 ### ابزارهای طراحی، مستندسازی و توسعه
-- **[Stitch Design](https://stitch.google.com/projects/16765995708104267659)** — طراحی رابط کاربری ۱۶:۹ صفحات اندروید تی‌وی
+- **[Stitch Design](https://stitch.google.com/projects/16765995708104267659)** — طراحی کامل ۶ صفحه ۱۶:۹ اندروید تی‌وی (خانه، جستجو، جزئیات برنامه، افزودن برنامه با QR Code، به‌روزرسانی‌ها، تنظیمات) + دیزاین سیستم RTL فارسی
 - **Spec-Kit (`specify-cli`)** — مدیریت مشخصات، طرح معماری و وظایف در `specs/`
 - **codebase-memory-mcp** — گراف دانش کد و تحلیل سریع ساختار مخزن
 - **Context7** و **Mobbin** — مستندات به‌روز کتابخانه‌ها و الهام‌گیری از الگوهای UI/UX
