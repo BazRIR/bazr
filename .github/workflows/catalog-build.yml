@@ -12,6 +12,8 @@ on:
       - ".github/workflows/catalog-build.yml"
   workflow_dispatch:
 
+# Publish static catalog.json with stars, primary creator, contributors, and latest APK assets.
+
 permissions:
   contents: read
   pages: write
