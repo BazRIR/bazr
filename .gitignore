@@ -1,0 +1,23 @@
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+*.keystore
+*.jks
+captures/
+.externalNativeBuild/
+.cxx/
+build/
+app/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS / OS
+.DS_Store
+
+# Agent / local metadata
+.gemini/

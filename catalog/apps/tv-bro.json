@@ -1,0 +1,12 @@
+{
+  "id": "tv-bro",
+  "name_fa": "تی‌وی برو",
+  "name_en": "TV Bro",
+  "repo": "truefedex/tv-bro",
+  "package_name": "com.phlox.tvwebbrowser",
+  "category": "browser_network",
+  "description_fa": "مرورگر وب سبک و بهینه‌سازی‌شده برای ریموت کنترل تلویزیون با قابلیت مسدودسازی تبلیغات و دانلود فایل.",
+  "description_en": "Simple web browser optimized for TV remotes with built-in ad blocker and download manager.",
+  "featured": true,
+  "tags": ["browser", "web", "remote", "download"]
+}

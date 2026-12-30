@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بازآر</string>
+    <string name="app_tagline">فروشگاه اوپن‌سورس اندروید باکس</string>
+
+    <string name="nav_home">خانه</string>
+    <string name="nav_search">جستجو</string>
+    <string name="nav_updates">به‌روزرسانی‌ها</string>
+    <string name="nav_add">افزودن برنامه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="featured_title">پیشنهاد بازآر</string>
+    <string name="all_apps_title">همه برنامه‌ها</string>
+    <string name="custom_repos_title">ریپوهای شخصی</string>
+    <string name="offline_banner">حالت آفلاین: نمایش آخرین لیست ذخیره‌شده</string>
+    <string name="retry">تلاش مجدد</string>
+    <string name="refresh">به‌روزرسانی لیست</string>
+
+    <string name="action_install">نصب</string>
+    <string name="action_update">به‌روزرسانی</string>
+    <string name="action_open">باز کردن</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_cancel">لغو</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_remove">حذف</string>
+    <string name="action_add_repo">افزودن مخزن</string>
+
+    <string name="search_hint">نام فارسی، انگلیسی یا مخزن گیت‌هاب را بنویسید…</string>
+    <string name="search_empty">برنامه‌ای با این عبارت پیدا نشد.</string>
+
+    <string name="updates_empty">همه برنامه‌های شما به‌روز هستند.</string>
+    <string name="self_update_title">نسخه جدید بازآر آماده است</string>
+
+    <string name="add_qr_title">ثبت برنامه در کاتالوگ عمومی</string>
+    <string name="add_qr_subtitle">این QR Code را با گوشی اسکن کنید و لینک گیت‌هاب برنامه را بفرستید.</string>
+    <string name="add_local_title">افزودن فوری ریپوی شخصی</string>
+    <string name="add_local_hint">مثال: yuliskov/SmartTube یا لینک کامل گیت‌هاب</string>
+
+    <string name="settings_proxy_title">پروکسی / میرور گیت‌هاب (اختیاری)</string>
+    <string name="settings_proxy_subtitle">برای دانلود پایدار در اینترنت‌های محدود می‌توانید آدرس پیشوند پروکسی (HTTPS) را وارد کنید.</string>
+    <string name="settings_proxy_placeholder">https://mirror.example.com/</string>
+    <string name="settings_abi_label">معماری پردازنده باکس</string>
+    <string name="settings_version_label">نسخه بازآر</string>
+    <string name="settings_saved">تنظیمات ذخیره شد.</string>
+
+    <string name="no_apk_available">در آخرین ریلیز این مخزن فایل APK پیدا نشد.</string>
+    <string name="unknown_sources_hint">برای نصب برنامه، اجازه «نصب از منابع ناشناخته» را برای بازآر فعال کنید.</string>
+</resources>

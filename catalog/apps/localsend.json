@@ -1,0 +1,12 @@
+{
+  "id": "localsend",
+  "name_fa": "لوکال‌سند",
+  "name_en": "LocalSend",
+  "repo": "localsend/localsend",
+  "package_name": "org.localsend.localsend_app",
+  "category": "tools",
+  "description_fa": "ارسال سریع و امن فایل و اپلیکیشن بین گوشی، لپ‌تاپ و اندروید باکس از طریق شبکه وای‌فای محلی بدون نیاز به اینترنت.",
+  "description_en": "Open-source cross-platform alternative to AirDrop for sharing files over the local network.",
+  "featured": true,
+  "tags": ["file-transfer", "lan", "airdrop", "utility"]
+}

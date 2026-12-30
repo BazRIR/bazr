@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bazr_background">#FF0E1116</color>
+    <color name="bazr_surface">#FF161B22</color>
+    <color name="bazr_emerald">#FF10B981</color>
+    <color name="bazr_teal">#FF2DD4BF</color>
+</resources>

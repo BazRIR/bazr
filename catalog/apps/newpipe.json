@@ -1,0 +1,12 @@
+{
+  "id": "newpipe",
+  "name_fa": "نیوپایپ",
+  "name_en": "NewPipe",
+  "repo": "TeamNewPipe/NewPipe",
+  "package_name": "org.schabi.newpipe",
+  "category": "media",
+  "description_fa": "پخش‌کننده سبک و حریم‌خصوصی‌محور برای یوتیوب و چند سرویس ویدیویی دیگر بدون نیاز به سرویس‌های گوگل.",
+  "description_en": "Lightweight libre streaming frontend for Android without requiring Google Play Services.",
+  "featured": false,
+  "tags": ["video", "privacy", "streaming"]
+}

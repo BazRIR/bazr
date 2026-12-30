@@ -1,0 +1,12 @@
+{
+  "id": "retroarch",
+  "name_fa": "رتروآرچ",
+  "name_en": "RetroArch",
+  "repo": "libretro/RetroArch",
+  "package_name": "com.retroarch",
+  "category": "games",
+  "description_fa": "پلتفرم اوپن‌سورس برای اجرای بازی‌های کلاسیک و رترو با پشتیبانی کامل از دسته بازی روی اندروید تی‌وی.",
+  "description_en": "Open-source frontend for emulators, game engines, and media players with full gamepad support.",
+  "featured": false,
+  "tags": ["emulator", "retro", "gaming", "gamepad"]
+}

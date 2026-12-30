@@ -1,0 +1,12 @@
+{
+  "id": "kodi",
+  "name_fa": "کودی (Kodi)",
+  "name_en": "Kodi",
+  "repo": "xbmc/xbmc",
+  "package_name": "org.xbmc.kodi",
+  "category": "media",
+  "description_fa": "مرکز رسانه‌ای کامل و اوپن‌سورس برای مدیریت فیلم، سریال، IPTV و افزونه‌های سرگرمی روی اندروید باکس.",
+  "description_en": "Free and open-source media center software for Android TV and home theaters.",
+  "featured": false,
+  "tags": ["media-center", "iptv", "addons"]
+}

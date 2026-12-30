@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, Signature
+-keepclassmembers class ir.bazr.tv.data.model.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

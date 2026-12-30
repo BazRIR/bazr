@@ -1,0 +1,12 @@
+{
+  "id": "aerial-views",
+  "name_fa": "اریال ویوز (اسکرین‌سیور)",
+  "name_en": "Aerial Views",
+  "repo": "theothernt/AerialViews",
+  "package_name": "com.neilturner.aerialviews",
+  "category": "tools",
+  "description_fa": "اسکرین‌سیور زیبای 4K و HDR الهام‌گرفته از اپل تی‌وی برای اندروید باکس و تلویزیون‌های هوشمند.",
+  "description_en": "Screensaver for Android TV inspired by Apple TV featuring 4K HDR aerial videos.",
+  "featured": false,
+  "tags": ["screensaver", "4k", "hdr", "tv"]
+}

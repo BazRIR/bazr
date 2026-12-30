@@ -1,0 +1,72 @@
+name: Validate Submission & Catalog PR
+
+on:
+  pull_request:
+    paths:
+      - "catalog/**"
+      - "scripts/**"
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog schema
+        run: python3 scripts/validate_catalog.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
+
+  validate-issue:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'app-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || "";
+            const match = body.match(/(?:https?:\/\/github\.com\/)?([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/);
+            if (!match) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: "❌ لینک یا نام مخزن گیت‌هاب معتبر پیدا نشد. لطفاً با فرمت `owner/repo` وارد کنید."
+              });
+              core.setFailed("No valid GitHub repo found in issue body.");
+              return;
+            }
+            const repo = match[1].replace(/\.git$/, "");
+            const [owner, name] = repo.split("/");
+            try {
+              const rel = await github.rest.repos.getLatestRelease({ owner, repo: name });
+              const apks = (rel.data.assets || []).filter(a => a.name.toLowerCase().endsWith(".apk"));
+              const summary = apks.length > 0
+                ? `✅ مخزن \`${repo}\` معتبر است! آخرین نسخه: \`${rel.data.tag_name}\` (${apks.length} فایل APK یافت شد).`
+                : `⚠️ مخزن \`${repo}\` پیدا شد (نسخه \`${rel.data.tag_name}\`) اما فایل \`.apk\` در آخرین ریلیز وجود ندارد.`;
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `${summary}\n\nمنتظر بررسی و تأیید نگهدارندگان باشید.`
+              });
+            } catch (err) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `⚠️ امکان دریافت آخرین ریلیز برای \`${repo}\` وجود نداشت (${err.status || err.message}). لطفاً از عمومی بودن مخزن و وجود Release اطمینان حاصل کنید.`
+              });
+            }

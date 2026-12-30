@@ -1,0 +1,77 @@
+name: "ثبت برنامه جدید (Submit App)"
+description: "پیشنهاد یک برنامه اوپن‌سورس جدید از گیت‌هاب برای اضافه شدن به فروشگاه بازآر"
+title: "[App] نام برنامه"
+labels: ["app-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ممنون از مشارکت شما در **بازآر**!
+        لطفاً فقط پروژه‌های **اوپن‌سورس** دارای ریلیز رسمی APK روی گیت‌هاب را ثبت کنید.
+        پس از ثبت این فرم، بررسی خودکار انجام می‌شود و پس از تأیید امنیتی به کاتالوگ اضافه خواهد شد.
+
+  - type: input
+    id: repo
+    attributes:
+      label: "لینک یا نام مخزن گیت‌هاب (GitHub Repository)"
+      description: "فرمت owner/repo یا لینک کامل گیت‌هاب"
+      placeholder: "yuliskov/SmartTube"
+    validations:
+      required: true
+
+  - type: input
+    id: name_fa
+    attributes:
+      label: "نام فارسی برنامه"
+      placeholder: "اسمارت‌تیوب"
+    validations:
+      required: true
+
+  - type: input
+    id: name_en
+    attributes:
+      label: "نام انگلیسی برنامه"
+      placeholder: "SmartTube"
+    validations:
+      required: true
+
+  - type: input
+    id: package_name
+    attributes:
+      label: "نام پکیج اندروید (Package Name)"
+      description: "اختیاری اما برای تشخیص نسخه نصب‌شده و به‌روزرسانی بسیار توصیه می‌شود."
+      placeholder: "com.teamsmart.videomanager.tv"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "دسته‌بندی"
+      options:
+        - media
+        - browser_network
+        - tools
+        - games
+        - education
+    validations:
+      required: true
+
+  - type: textarea
+    id: description_fa
+    attributes:
+      label: "توضیح کوتاه فارسی"
+      description: "حداکثر ۵۰۰ کاراکتر درباره کاربرد برنامه روی اندروید باکس"
+      placeholder: "پخش‌کننده ویدیو اوپن‌سورس مخصوص اندروید تی‌وی..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "تأییدیه"
+      options:
+        - label: "این پروژه اوپن‌سورس است و ریلیز عمومی APK در گیت‌هاب دارد."
+          required: true
+        - label: "این برنامه با ریموت کنترل (D-Pad) روی اندروید تی‌وی/باکس قابل استفاده است."
+          required: false

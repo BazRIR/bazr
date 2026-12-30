@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bazrir.github.io/bazr/schema/app-entry.schema.json",
+  "title": "BazR Catalog App Entry",
+  "description": "Metadata for an open-source Android TV / Android Box app sourced from GitHub Releases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_fa",
+    "name_en",
+    "repo",
+    "category",
+    "description_fa"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}$",
+      "description": "Unique lowercase slug matching the JSON filename (without .json)."
+    },
+    "name_fa": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "name_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "GitHub repository in owner/repo format."
+    },
+    "package_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$",
+      "description": "Android applicationId used to detect installed apps and available updates."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "media",
+        "browser_network",
+        "tools",
+        "games",
+        "education"
+      ]
+    },
+    "description_fa": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 500
+    },
+    "description_en": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "icon_url": {
+      "type": "string",
+      "pattern": "^https://.+"
+    },
+    "banner_url": {
+      "type": "string",
+      "pattern": "^https://.+"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      },
+      "maxItems": 8
+    },
+    "asset_regex": {
+      "type": "string",
+      "description": "Optional regex filter for matching release APK filenames."
+    },
+    "include_prerelease": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

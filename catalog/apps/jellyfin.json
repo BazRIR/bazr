@@ -1,0 +1,12 @@
+{
+  "id": "jellyfin",
+  "name_fa": "جلی‌فین تی‌وی",
+  "name_en": "Jellyfin for Android TV",
+  "repo": "jellyfin/jellyfin-androidtv",
+  "package_name": "org.jellyfin.androidtv",
+  "category": "media",
+  "description_fa": "کلاینت رسمی و اوپن‌سورس جلی‌فین برای تماشای آرشیو شخصی فیلم، سریال و موسیقی روی تلویزیون.",
+  "description_en": "Official open-source Jellyfin client for Android TV devices.",
+  "featured": true,
+  "tags": ["media-server", "movies", "series", "tv"]
+}

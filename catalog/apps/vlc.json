@@ -1,0 +1,12 @@
+{
+  "id": "vlc",
+  "name_fa": "وی‌ال‌سی (VLC)",
+  "name_en": "VLC for Android",
+  "repo": "videolan/vlc-android",
+  "package_name": "org.videolan.vlc",
+  "category": "media",
+  "description_fa": "پخش‌کننده قدرتمند و اوپن‌سورس ویدیو و صدا با پشتیبانی از تقریباً تمام فرمت‌ها، زیرنویس فارسی و پخش شبکه محلی.",
+  "description_en": "Versatile open-source media player supporting nearly all video/audio codecs, subtitles, and network streams.",
+  "featured": true,
+  "tags": ["player", "video", "audio", "subtitle"]
+}

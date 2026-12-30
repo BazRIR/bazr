@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T20:35:59Z",
+  "source_repo": "BazRIR/bazr",
+  "categories": [
+    {
+      "id": "media",
+      "name_fa": "ویدیو و رسانه"
+    },
+    {
+      "id": "browser_network",
+      "name_fa": "مرورگر و شبکه"
+    },
+    {
+      "id": "tools",
+      "name_fa": "ابزارها و کاربردی"
+    },
+    {
+      "id": "games",
+      "name_fa": "بازی و شبیه‌ساز"
+    },
+    {
+      "id": "education",
+      "name_fa": "آموزش"
+    }
+  ],
+  "apps": [
+    {
+      "id": "smarttube",
+      "name_fa": "اسمارت‌تیوب",
+      "name_en": "SmartTube",
+      "repo": "yuliskov/SmartTube",
+      "package_name": "com.teamsmart.videomanager.tv",
+      "category": "media",
+      "description_fa": "پخش‌کننده اوپن‌سورس و بدون تبلیغ یوتیوب مخصوص اندروید تی‌وی و اندروید باکس با پشتیبانی از 4K، HDR و SponsorBlock.",
+      "description_en": "Open-source ad-free YouTube client built for Android TV and TV boxes with 4K, HDR, and SponsorBlock support.",
+      "icon_url": "https://raw.githubusercontent.com/yuliskov/SmartTube/master/smarttubetv/src/ststable/res/mipmap-xxxhdpi/app_icon.png",
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "yuliskov",
+        "name": "yuliskov",
+        "avatar_url": null,
+        "html_url": "https://github.com/yuliskov",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "youtube",
+        "video",
+        "4k",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "tv-bro",
+      "name_fa": "تی‌وی برو",
+      "name_en": "TV Bro",
+      "repo": "truefedex/tv-bro",
+      "package_name": "com.phlox.tvwebbrowser",
+      "category": "browser_network",
+      "description_fa": "مرورگر وب سبک و بهینه‌سازی‌شده برای ریموت کنترل تلویزیون با قابلیت مسدودسازی تبلیغات و دانلود فایل.",
+      "description_en": "Simple web browser optimized for TV remotes with built-in ad blocker and download manager.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "truefedex",
+        "name": "truefedex",
+        "avatar_url": null,
+        "html_url": "https://github.com/truefedex",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "browser",
+        "web",
+        "remote",
+        "download"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "jellyfin",
+      "name_fa": "جلی‌فین تی‌وی",
+      "name_en": "Jellyfin for Android TV",
+      "repo": "jellyfin/jellyfin-androidtv",
+      "package_name": "org.jellyfin.androidtv",
+      "category": "media",
+      "description_fa": "کلاینت رسمی و اوپن‌سورس جلی‌فین برای تماشای آرشیو شخصی فیلم، سریال و موسیقی روی تلویزیون.",
+      "description_en": "Official open-source Jellyfin client for Android TV devices.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "jellyfin",
+        "name": "jellyfin",
+        "avatar_url": null,
+        "html_url": "https://github.com/jellyfin",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "media-server",
+        "movies",
+        "series",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "localsend",
+      "name_fa": "لوکال‌سند",
+      "name_en": "LocalSend",
+      "repo": "localsend/localsend",
+      "package_name": "org.localsend.localsend_app",
+      "category": "tools",
+      "description_fa": "ارسال سریع و امن فایل و اپلیکیشن بین گوشی، لپ‌تاپ و اندروید باکس از طریق شبکه وای‌فای محلی بدون نیاز به اینترنت.",
+      "description_en": "Open-source cross-platform alternative to AirDrop for sharing files over the local network.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "localsend",
+        "name": "localsend",
+        "avatar_url": null,
+        "html_url": "https://github.com/localsend",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "file-transfer",
+        "lan",
+        "airdrop",
+        "utility"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "vlc",
+      "name_fa": "وی‌ال‌سی (VLC)",
+      "name_en": "VLC for Android",
+      "repo": "videolan/vlc-android",
+      "package_name": "org.videolan.vlc",
+      "category": "media",
+      "description_fa": "پخش‌کننده قدرتمند و اوپن‌سورس ویدیو و صدا با پشتیبانی از تقریباً تمام فرمت‌ها، زیرنویس فارسی و پخش شبکه محلی.",
+      "description_en": "Versatile open-source media player supporting nearly all video/audio codecs, subtitles, and network streams.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "videolan",
+        "name": "videolan",
+        "avatar_url": null,
+        "html_url": "https://github.com/videolan",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "player",
+        "video",
+        "audio",
+        "subtitle"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "aerial-views",
+      "name_fa": "اریال ویوز (اسکرین‌سیور)",
+      "name_en": "Aerial Views",
+      "repo": "theothernt/AerialViews",
+      "package_name": "com.neilturner.aerialviews",
+      "category": "tools",
+      "description_fa": "اسکرین‌سیور زیبای 4K و HDR الهام‌گرفته از اپل تی‌وی برای اندروید باکس و تلویزیون‌های هوشمند.",
+      "description_en": "Screensaver for Android TV inspired by Apple TV featuring 4K HDR aerial videos.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "theothernt",
+        "name": "theothernt",
+        "avatar_url": null,
+        "html_url": "https://github.com/theothernt",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "screensaver",
+        "4k",
+        "hdr",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "retroarch",
+      "name_fa": "رتروآرچ",
+      "name_en": "RetroArch",
+      "repo": "libretro/RetroArch",
+      "package_name": "com.retroarch",
+      "category": "games",
+      "description_fa": "پلتفرم اوپن‌سورس برای اجرای بازی‌های کلاسیک و رترو با پشتیبانی کامل از دسته بازی روی اندروید تی‌وی.",
+      "description_en": "Open-source frontend for emulators, game engines, and media players with full gamepad support.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "libretro",
+        "name": "libretro",
+        "avatar_url": null,
+        "html_url": "https://github.com/libretro",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "emulator",
+        "retro",
+        "gaming",
+        "gamepad"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "newpipe",
+      "name_fa": "نیوپایپ",
+      "name_en": "NewPipe",
+      "repo": "TeamNewPipe/NewPipe",
+      "package_name": "org.schabi.newpipe",
+      "category": "media",
+      "description_fa": "پخش‌کننده سبک و حریم‌خصوصی‌محور برای یوتیوب و چند سرویس ویدیویی دیگر بدون نیاز به سرویس‌های گوگل.",
+      "description_en": "Lightweight libre streaming frontend for Android without requiring Google Play Services.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "TeamNewPipe",
+        "name": "TeamNewPipe",
+        "avatar_url": null,
+        "html_url": "https://github.com/TeamNewPipe",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "video",
+        "privacy",
+        "streaming"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "kodi",
+      "name_fa": "کودی (Kodi)",
+      "name_en": "Kodi",
+      "repo": "xbmc/xbmc",
+      "package_name": "org.xbmc.kodi",
+      "category": "media",
+      "description_fa": "مرکز رسانه‌ای کامل و اوپن‌سورس برای مدیریت فیلم، سریال، IPTV و افزونه‌های سرگرمی روی اندروید باکس.",
+      "description_en": "Free and open-source media center software for Android TV and home theaters.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "xbmc",
+        "name": "xbmc",
+        "avatar_url": null,
+        "html_url": "https://github.com/xbmc",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "media-center",
+        "iptv",
+        "addons"
+      ],
+      "latest_release": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "smarttube",
+  "name_fa": "اسمارت‌تیوب",
+  "name_en": "SmartTube",
+  "repo": "yuliskov/SmartTube",
+  "package_name": "com.teamsmart.videomanager.tv",
+  "category": "media",
+  "description_fa": "پخش‌کننده اوپن‌سورس و بدون تبلیغ یوتیوب مخصوص اندروید تی‌وی و اندروید باکس با پشتیبانی از 4K، HDR و SponsorBlock.",
+  "description_en": "Open-source ad-free YouTube client built for Android TV and TV boxes with 4K, HDR, and SponsorBlock support.",
+  "icon_url": "https://raw.githubusercontent.com/yuliskov/SmartTube/master/smarttubetv/src/ststable/res/mipmap-xxxhdpi/app_icon.png",
+  "featured": true,
+  "tags": ["youtube", "video", "4k", "tv"]
+}
