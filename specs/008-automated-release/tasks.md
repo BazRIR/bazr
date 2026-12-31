@@ -7,4 +7,4 @@
 - [x] T005 Update `.github/workflows/release.yml` for automatic releases on `main`, `v*` tags, and `workflow_dispatch` with signing detection, checksums, and cleanup
 - [x] T006 Update `BUILD.md` with automated release and signing secret documentation
 - [x] T007 Run Python tests, Gradle unit tests, and release build verification
-- [ ] T008 Re-index `codebase-memory-mcp`, push to `origin main`, and verify the live GitHub Release on `BazRIR/bazr`
+- [x] T008 Re-index `codebase-memory-mcp`, push to `origin main`, and verify the live GitHub Release on `BazRIR/bazr`
