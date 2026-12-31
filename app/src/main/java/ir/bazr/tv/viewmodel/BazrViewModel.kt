@@ -28,10 +28,13 @@ import ir.bazr.tv.domain.AppSorter
 import ir.bazr.tv.domain.GitHubUrlParser
 import ir.bazr.tv.domain.PhoneNumberValidator
 import ir.bazr.tv.domain.ProxyUrlRewriter
+import ir.bazr.tv.domain.SelfUpdatePolicy
+import ir.bazr.tv.domain.SelfUpdateState
 import ir.bazr.tv.domain.VersionComparator
 import ir.bazr.tv.install.ApkDownloader
 import ir.bazr.tv.install.ApkInstaller
 import ir.bazr.tv.install.DownloadState
+import ir.bazr.tv.install.InstallLaunchResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -51,7 +54,7 @@ data class BazrUiState(
     val apps: List<CatalogApp> = emptyList(),
     val customApps: List<CatalogApp> = emptyList(),
     val installedStatuses: Map<String, InstalledAppStatus> = emptyMap(),
-    val selfUpdateRelease: ReleaseInfo? = null,
+    val selfUpdateState: SelfUpdateState = SelfUpdateState.Idle,
     val searchQuery: String = "",
     val recentSearches: List<String> = emptyList(),
     val proxyPrefix: String = "",
@@ -69,12 +72,16 @@ data class BazrUiState(
     val seenAnnouncementIds: Set<String> = emptySet(),
     val canInstallUnknownApps: Boolean = true,
     val downloadState: DownloadState = DownloadState.Idle,
+    val installNotice: String? = null,
     val selectedApp: CatalogApp? = null,
     val supportedAbis: List<String> = Build.SUPPORTED_ABIS.toList(),
     val otpSession: OtpSession = OtpSession(),
     val otpUiState: OtpUiState = OtpUiState(),
 ) {
     val allApps: List<CatalogApp> get() = apps + customApps
+
+    val selfUpdateRelease: ReleaseInfo?
+        get() = (selfUpdateState as? SelfUpdateState.UpdateAvailable)?.release
 
     val updatesList: List<CatalogApp>
         get() = AppSorter.sortByStars(allApps.filter { app -> installedStatuses[app.id]?.hasUpdate == true })
@@ -101,6 +108,7 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
 
     private var activeDownloadJob: Job? = null
     private var otpCountdownJob: Job? = null
+    private var pendingInstallAppId: String? = null
 
     init {
         viewModelScope.launch {
@@ -126,18 +134,13 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshAll() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            _uiState.update { it.copy(isLoading = true, selfUpdateState = SelfUpdateState.Checking) }
             val proxy = _uiState.value.proxyPrefix
             val catalogResult = repository.loadCatalog(proxy)
             val customApps = runCatching { repository.loadCustomApps(proxy) }.getOrDefault(emptyList())
             val allApps = catalogResult.document.apps + customApps
             val installedMap = allApps.associate { app -> app.id to repository.getInstalledStatus(app) }
-
-            val selfRel = repository.checkLatestRelease(BuildConfig.SELF_REPO, proxy)
-            val hasSelfUpdate = VersionComparator.isUpdateAvailable(
-                BuildConfig.VERSION_NAME,
-                selfRel?.version
-            )
+            val nextSelfUpdateState = fetchSelfUpdateState(proxy)
             val contributors = if (catalogResult.document.projectContributors.isNotEmpty()) {
                 AppSorter.sortProjectContributors(catalogResult.document.projectContributors)
             } else if (!catalogResult.isOfflineFallback) {
@@ -162,7 +165,7 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
                     apps = catalogResult.document.apps,
                     customApps = customApps,
                     installedStatuses = installedMap,
-                    selfUpdateRelease = if (hasSelfUpdate) selfRel else null,
+                    selfUpdateState = nextSelfUpdateState,
                     activeAnnouncement = visibleAnnouncement,
                     canInstallUnknownApps = installer.canInstallUnknownApps(),
                     cacheSizeBytes = downloader.getCacheSizeBytes(),
@@ -171,12 +174,53 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun checkSelfUpdate() {
+        if (_uiState.value.selfUpdateState is SelfUpdateState.Checking) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(selfUpdateState = SelfUpdateState.Checking) }
+            val nextState = fetchSelfUpdateState(_uiState.value.proxyPrefix)
+            _uiState.update {
+                it.copy(
+                    selfUpdateState = nextState,
+                    canInstallUnknownApps = installer.canInstallUnknownApps(),
+                )
+            }
+        }
+    }
+
+    private suspend fun fetchSelfUpdateState(proxy: String): SelfUpdateState {
+        val checkedAt = System.currentTimeMillis()
+        val result = repository.checkLatestReleaseResult(BuildConfig.SELF_REPO, proxy)
+        return result.fold(
+            onSuccess = { release ->
+                SelfUpdatePolicy.resolveCheckState(
+                    currentVersion = BuildConfig.VERSION_NAME,
+                    latestRelease = release,
+                    checkedAtEpochMs = checkedAt,
+                )
+            },
+            onFailure = { err ->
+                SelfUpdateState.Error(
+                    message = SelfUpdatePolicy.formatCheckError(err),
+                    checkedAtEpochMs = checkedAt,
+                )
+            },
+        )
+    }
+
     fun refreshPermissionState() {
+        val canInstall = installer.canInstallUnknownApps()
+        val currentDownload = _uiState.value.downloadState
+        val pendingId = pendingInstallAppId
         _uiState.update {
             it.copy(
-                canInstallUnknownApps = installer.canInstallUnknownApps(),
+                canInstallUnknownApps = canInstall,
                 cacheSizeBytes = downloader.getCacheSizeBytes(),
             )
+        }
+        if (canInstall && pendingId != null && currentDownload is DownloadState.ReadyToInstall && currentDownload.appId == pendingId) {
+            pendingInstallAppId = null
+            handleInstallLaunch(currentDownload.appId, currentDownload.file)
         }
     }
 
@@ -363,23 +407,69 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
         startDownload(app.id, asset, expectedPackageName = app.packageName)
     }
 
+    fun selfUpdateAssetFor(release: ReleaseInfo): ApkAsset? {
+        return SelfUpdatePolicy.selectAsset(
+            assets = release.assets,
+            supportedAbis = _uiState.value.supportedAbis,
+            applicationId = BuildConfig.APPLICATION_ID,
+        )
+    }
+
     fun downloadSelfUpdate() {
-        val release = _uiState.value.selfUpdateRelease ?: return
-        val asset = AbiSelector.selectBestAsset(release.assets, _uiState.value.supportedAbis) ?: return
-        startDownload("bazr-self-update", asset, expectedPackageName = BuildConfig.APPLICATION_ID)
+        val release = _uiState.value.selfUpdateRelease
+        if (release == null) {
+            _uiState.update {
+                it.copy(
+                    downloadState = DownloadState.Error(
+                        SelfUpdatePolicy.SELF_UPDATE_APP_ID,
+                        "اطلاعات نسخه جدید بازآر در دسترس نیست. دوباره از گیت‌هاب بررسی کنید."
+                    ),
+                    installNotice = null,
+                )
+            }
+            return
+        }
+        val asset = selfUpdateAssetFor(release)
+        if (asset == null) {
+            _uiState.update {
+                it.copy(
+                    downloadState = DownloadState.Error(
+                        SelfUpdatePolicy.SELF_UPDATE_APP_ID,
+                        "در آخرین ریلیز گیت‌هاب بازآر (${release.tag}) فایل APK پیدا نشد."
+                    ),
+                    installNotice = null,
+                )
+            }
+            return
+        }
+        startDownload(SelfUpdatePolicy.SELF_UPDATE_APP_ID, asset, expectedPackageName = BuildConfig.APPLICATION_ID)
+    }
+
+    fun installReadyDownload(appId: String) {
+        val current = _uiState.value.downloadState
+        if (current is DownloadState.ReadyToInstall && current.appId == appId) {
+            handleInstallLaunch(appId, current.file)
+        }
     }
 
     fun cancelDownload() {
         activeDownloadJob?.cancel()
         activeDownloadJob = null
-        _uiState.update { it.copy(downloadState = DownloadState.Idle) }
+        pendingInstallAppId = null
+        _uiState.update { it.copy(downloadState = DownloadState.Idle, installNotice = null) }
     }
 
     private fun startDownload(appId: String, asset: ApkAsset, expectedPackageName: String? = null) {
         activeDownloadJob?.cancel()
+        pendingInstallAppId = null
         activeDownloadJob = viewModelScope.launch {
             try {
-                _uiState.update { it.copy(downloadState = DownloadState.Downloading(appId, 0f, 0L, asset.sizeBytes)) }
+                _uiState.update {
+                    it.copy(
+                        downloadState = DownloadState.Downloading(appId, 0f, 0L, asset.sizeBytes),
+                        installNotice = null,
+                    )
+                }
                 val file = downloader.downloadAndVerify(
                     appId = appId,
                     asset = asset,
@@ -394,16 +484,46 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
                         cacheSizeBytes = downloader.getCacheSizeBytes(),
                     )
                 }
-                installer.installApk(file)
+                handleInstallLaunch(appId, file)
             } catch (_: CancellationException) {
-                _uiState.update { it.copy(downloadState = DownloadState.Idle) }
+                pendingInstallAppId = null
+                _uiState.update { it.copy(downloadState = DownloadState.Idle, installNotice = null) }
             } catch (exc: Exception) {
+                pendingInstallAppId = null
                 _uiState.update {
                     it.copy(
                         downloadState = DownloadState.Error(
                             appId,
                             exc.message ?: "خطا در دانلود یا نصب فایل."
-                        )
+                        ),
+                        installNotice = null,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun handleInstallLaunch(appId: String, file: java.io.File) {
+        when (val result = installer.launchApkInstall(file)) {
+            InstallLaunchResult.Launched -> {
+                pendingInstallAppId = null
+                _uiState.update { it.copy(installNotice = null) }
+            }
+            InstallLaunchResult.PermissionRequired -> {
+                pendingInstallAppId = appId
+                _uiState.update {
+                    it.copy(
+                        canInstallUnknownApps = false,
+                        installNotice = "مجوز «نصب از منابع ناشناخته» غیرفعال است. پس از فعال‌سازی و بازگشت، نصب به‌صورت خودکار ادامه می‌یابد.",
+                    )
+                }
+            }
+            is InstallLaunchResult.Failed -> {
+                pendingInstallAppId = null
+                _uiState.update {
+                    it.copy(
+                        downloadState = DownloadState.Error(appId, result.message),
+                        installNotice = null,
                     )
                 }
             }
@@ -422,7 +542,8 @@ class BazrViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun clearDownloadError() {
-        _uiState.update { it.copy(downloadState = DownloadState.Idle) }
+        pendingInstallAppId = null
+        _uiState.update { it.copy(downloadState = DownloadState.Idle, installNotice = null) }
     }
 
     fun openOtpDialog() {

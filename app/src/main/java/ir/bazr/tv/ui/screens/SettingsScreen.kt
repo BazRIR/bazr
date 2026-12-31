@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,16 +30,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.bazr.tv.BuildConfig
+import ir.bazr.tv.R
 import ir.bazr.tv.domain.AppSorter
+import ir.bazr.tv.domain.SelfUpdateState
 import ir.bazr.tv.ui.components.BazrButton
 import ir.bazr.tv.ui.components.BazrConfirmDialog
 import ir.bazr.tv.ui.theme.BazrColors
 import ir.bazr.tv.viewmodel.BazrUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     uiState: BazrUiState,
@@ -47,6 +54,8 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onOpenOnboarding: () -> Unit,
     onOpenUnknownSources: () -> Unit,
+    onCheckSelfUpdate: () -> Unit,
+    onOpenUpdates: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var draftProxy by remember { mutableStateOf(uiState.proxyPrefix) }
@@ -221,11 +230,44 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             InfoRow("نسخه بازآر", BuildConfig.VERSION_NAME)
+            val (statusText, statusColor) = when (val st = uiState.selfUpdateState) {
+                SelfUpdateState.Idle -> "بررسی نشده" to BazrColors.TextSecondary
+                SelfUpdateState.Checking -> "در حال بررسی گیت‌هاب…" to BazrColors.Teal
+                is SelfUpdateState.UpToDate ->
+                    ("به‌روز است" + (st.latestTag?.let { " ($it)" } ?: "")) to BazrColors.Emerald
+                is SelfUpdateState.UpdateAvailable ->
+                    "نسخه جدید آماده است: ${st.release.tag}" to BazrColors.Emerald
+                is SelfUpdateState.Error -> "خطا در بررسی گیت‌هاب" to BazrColors.DangerFocused
+            }
+            InfoRow("وضعیت به‌روزرسانی بازآر", statusText, valueColor = statusColor)
+            if (uiState.selfUpdateState is SelfUpdateState.Error) {
+                Text(
+                    text = uiState.selfUpdateState.message,
+                    color = BazrColors.DangerFocused,
+                    fontSize = 12.sp,
+                )
+            }
             InfoRow("مخزن منبع", BuildConfig.SELF_REPO)
             InfoRow("آخرین همگام‌سازی کاتالوگ", AppSorter.formatIsoDate(uiState.catalogGeneratedAt).ifBlank { "نامشخص" })
             InfoRow("معماری پردازنده باکس", uiState.supportedAbis.joinToString("، "))
             Spacer(modifier = Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                if (uiState.selfUpdateState is SelfUpdateState.UpdateAvailable) {
+                    BazrButton(
+                        label = stringResource(R.string.self_update_open_updates),
+                        onClick = onOpenUpdates,
+                    )
+                }
+                BazrButton(
+                    label = stringResource(R.string.self_update_check_action),
+                    onClick = onCheckSelfUpdate,
+                    containerColor = BazrColors.SurfaceElevated,
+                    contentColor = BazrColors.Teal,
+                    enabled = uiState.selfUpdateState !is SelfUpdateState.Checking,
+                )
                 BazrButton(
                     label = "درباره بازآر و وضعیت کاتالوگ",
                     onClick = onOpenAbout,
@@ -244,12 +286,12 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun InfoRow(label: String, value: String) {
+private fun InfoRow(label: String, value: String, valueColor: Color = BazrColors.TextPrimary) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(label, color = BazrColors.TextSecondary, fontSize = 13.sp)
-        Text(value, color = BazrColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(value, color = valueColor, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
 }

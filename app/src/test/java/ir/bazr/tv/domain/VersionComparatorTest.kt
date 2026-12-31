@@ -22,4 +22,13 @@ class VersionComparatorTest {
         assertFalse(VersionComparator.isUpdateAvailable(null, "1.0.0"))
         assertFalse(VersionComparator.isUpdateAvailable("1.0.0", null))
     }
+
+    @Test
+    fun ordersAutomatedBuildTagsMonotonically() {
+        assertTrue(VersionComparator.isUpdateAvailable("0.1.0", "v0.1.0-build.2"))
+        assertTrue(VersionComparator.isUpdateAvailable("0.1.0-build.2", "v0.1.0-build.3"))
+        assertTrue(VersionComparator.isUpdateAvailable("0.1.0-build.3", "v0.1.1"))
+        assertFalse(VersionComparator.isUpdateAvailable("0.1.0-build.2", "v0.1.0-build.2"))
+        assertFalse(VersionComparator.isUpdateAvailable("0.1.0-build.2", "v0.1.0"))
+    }
 }

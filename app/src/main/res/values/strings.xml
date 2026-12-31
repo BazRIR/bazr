@@ -42,6 +42,13 @@
 
     <string name="updates_empty">همه برنامه‌های شما به‌روز هستند.</string>
     <string name="self_update_title">نسخه جدید بازآر آماده است</string>
+    <string name="self_update_check_action">بررسی آپدیت بازآر</string>
+    <string name="self_update_checking">در حال بررسی آخرین نسخه بازآر از گیت‌هاب…</string>
+    <string name="self_update_up_to_date">بازآر به‌روز است</string>
+    <string name="self_update_install_now">دانلود و نصب بازآر</string>
+    <string name="self_update_install_ready">نصب نسخه جدید</string>
+    <string name="self_update_verifying">در حال بررسی SHA-256، شناسه پکیج و گواهی امضا…</string>
+    <string name="self_update_open_updates">مشاهده و نصب آپدیت</string>
 
     <string name="add_qr_title">ثبت برنامه در کاتالوگ عمومی</string>
     <string name="add_qr_subtitle">این QR Code را با گوشی اسکن کنید و لینک گیت‌هاب برنامه را برای همه کاربران بازآر ثبت کنید.</string>

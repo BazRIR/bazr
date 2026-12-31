@@ -57,7 +57,11 @@ class CatalogRepository(
     }
 
     suspend fun checkLatestRelease(repo: String, proxyPrefix: String): ReleaseInfo? {
-        return runCatching { apiClient.fetchLatestRelease(repo, proxyPrefix) }.getOrNull()
+        return checkLatestReleaseResult(repo, proxyPrefix).getOrNull()
+    }
+
+    suspend fun checkLatestReleaseResult(repo: String, proxyPrefix: String): Result<ReleaseInfo?> {
+        return runCatching { apiClient.fetchLatestRelease(repo, proxyPrefix) }
     }
 
     fun getInstalledStatus(app: CatalogApp): InstalledAppStatus {

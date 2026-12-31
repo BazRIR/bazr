@@ -12,7 +12,9 @@ import ir.bazr.tv.data.model.GitHubUserResponse
 import ir.bazr.tv.data.model.ProjectContributor
 import ir.bazr.tv.data.model.ReleaseInfo
 import ir.bazr.tv.domain.AbiSelector
+import ir.bazr.tv.domain.ApkDownloadUrlValidator
 import ir.bazr.tv.domain.ProxyUrlRewriter
+import ir.bazr.tv.domain.SelfUpdatePolicy
 import ir.bazr.tv.domain.Sha256Verifier
 import ir.bazr.tv.domain.VersionComparator
 import kotlinx.coroutines.Dispatchers
@@ -48,12 +50,25 @@ class BazrApiClient(
             val assets = parsed.assets
                 .filter { it.name.endsWith(".apk", ignoreCase = true) && it.browserDownloadUrl.isNotBlank() }
                 .map { asset ->
+                    val inlineDigest = Sha256Verifier.parseDigestField(asset.digest)
+                    val resolvedSha256 = inlineDigest ?: run {
+                        val checksumAsset = SelfUpdatePolicy.findChecksumAsset(asset.name, parsed.assets)
+                        if (checksumAsset != null) {
+                            fetchSiblingSha256(
+                                originalUrl = checksumAsset.browserDownloadUrl,
+                                expectedFileName = asset.name,
+                                proxyPrefix = proxyPrefix,
+                            )
+                        } else {
+                            null
+                        }
+                    }
                     ApkAsset(
                         name = asset.name,
                         downloadUrl = asset.browserDownloadUrl,
                         sizeBytes = asset.size,
                         abi = AbiSelector.inferAbi(asset.name),
-                        sha256 = Sha256Verifier.parseDigestField(asset.digest),
+                        sha256 = resolvedSha256,
                     )
                 }
 
@@ -228,6 +243,38 @@ class BazrApiClient(
                 System.currentTimeMillis() - start
             }
         }
+
+    private fun fetchSiblingSha256(
+        originalUrl: String,
+        expectedFileName: String,
+        proxyPrefix: String,
+    ): String? = runCatching {
+        val finalUrl = ProxyUrlRewriter.rewrite(originalUrl, proxyPrefix)
+        if (!ApkDownloadUrlValidator.isAllowedDownload(originalUrl, finalUrl, proxyPrefix)) {
+            return@runCatching null
+        }
+        val secureClient = httpClient.newBuilder().followSslRedirects(false).build()
+        val request = Request.Builder()
+            .url(finalUrl)
+            .header("User-Agent", "BazR-TV/0.1")
+            .build()
+        secureClient.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return@runCatching null
+            val body = response.body ?: return@runCatching null
+            val limitedBytes = body.byteStream().use { input ->
+                val maxBytes = 64 * 1024
+                val buffer = ByteArray(maxBytes)
+                var total = 0
+                while (total < maxBytes) {
+                    val read = input.read(buffer, total, maxBytes - total)
+                    if (read <= 0) break
+                    total += read
+                }
+                buffer.copyOf(total)
+            }
+            Sha256Verifier.parseSha256File(limitedBytes.toString(Charsets.UTF_8), expectedFileName)
+        }
+    }.getOrNull()
 
     private fun getString(url: String): String {
         val request = Request.Builder()

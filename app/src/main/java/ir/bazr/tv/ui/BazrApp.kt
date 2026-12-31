@@ -26,6 +26,7 @@ import ir.bazr.tv.data.model.CatalogApp
 import ir.bazr.tv.data.model.CategoryEntry
 import ir.bazr.tv.data.model.CreatorInfo
 import ir.bazr.tv.data.model.InstalledAppStatus
+import ir.bazr.tv.domain.SelfUpdatePolicy
 import ir.bazr.tv.ui.components.AnnouncementDialog
 import ir.bazr.tv.ui.components.OtpVerificationDialog
 import ir.bazr.tv.ui.components.BazrDestination
@@ -185,7 +186,13 @@ fun BazrApp(viewModel: BazrViewModel = viewModel()) {
                             uiState = uiState,
                             onUpdateApp = { overlayStack.add(BazrOverlay.AppDetail(it)) },
                             onSelfUpdate = { viewModel.downloadSelfUpdate() },
+                            onCheckSelfUpdate = { viewModel.checkSelfUpdate() },
+                            onInstallReadySelfUpdate = {
+                                viewModel.installReadyDownload(SelfUpdatePolicy.SELF_UPDATE_APP_ID)
+                            },
+                            onOpenUnknownSources = { viewModel.openUnknownSourcesSettings() },
                             onCancelDownload = { viewModel.cancelDownload() },
+                            onDismissDownloadError = { viewModel.clearDownloadError() },
                             onRefresh = { viewModel.refreshAll() },
                         )
                         BazrDestination.ADD -> AddAppScreen(
@@ -205,6 +212,11 @@ fun BazrApp(viewModel: BazrViewModel = viewModel()) {
                             onOpenAbout = { overlayStack.add(BazrOverlay.About) },
                             onOpenOnboarding = { overlayStack.add(BazrOverlay.Onboarding) },
                             onOpenUnknownSources = { viewModel.openUnknownSourcesSettings() },
+                            onCheckSelfUpdate = { viewModel.checkSelfUpdate() },
+                            onOpenUpdates = {
+                                overlayStack.clear()
+                                currentTab = BazrDestination.UPDATES
+                            },
                         )
                         BazrDestination.CREATORS -> AboutScreen(
                             uiState = uiState,
