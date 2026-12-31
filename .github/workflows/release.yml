@@ -2,42 +2,195 @@ name: Release Android TV APK
 
 on:
   push:
+    branches: [main]
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional explicit release tag (e.g., v0.2.0)"
+        required: false
+        type: string
+        default: ""
+      prerelease:
+        description: "Mark this release as a prerelease"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect relevant changes
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$REF_NAME" == refs/tags/v* ]]; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" == "0000000000000000000000000000000000000000" ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" | grep -Eq '^(app/|gradle/|build\.gradle\.kts$|settings\.gradle\.kts$|scripts/resolve_release_version\.py$|\.github/workflows/release\.yml$)'; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            echo "No Android app, Gradle, or release workflow changes detected; skipping release."
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.changes.outputs.should_release == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Run release version tests and resolve tag
+        if: steps.changes.outputs.should_release == 'true'
+        id: version
+        env:
+          MANUAL_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest scripts/tests/test_release_version.py -v
+          python3 scripts/resolve_release_version.py --github-output "$GITHUB_OUTPUT"
 
       - uses: actions/setup-java@v4
+        if: steps.changes.outputs.should_release == 'true'
         with:
           distribution: temurin
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.changes.outputs.should_release == 'true'
+
+      - name: Check release signing secrets
+        if: steps.changes.outputs.should_release == 'true'
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEYSTORE_PASSWORD" && -n "$ANDROID_KEY_ALIAS" && -n "$ANDROID_KEY_PASSWORD" ]]; then
+            umask 077
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/bazr-release.jks"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets are not fully configured; falling back to debug-signed preview APK."
+          fi
 
       - name: Run unit tests
+        if: steps.changes.outputs.should_release == 'true'
         run: gradle testDebugUnitTest --no-daemon
 
       - name: Build APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Package APK with SHA-256 checksum
+        if: steps.changes.outputs.should_release == 'true'
+        env:
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          IS_SIGNED: ${{ steps.signing.outputs.signed }}
+          OTP_API_BASE_URL: ${{ vars.OTP_API_BASE_URL }}
+          BAZR_KEYSTORE_FILE: ${{ steps.signing.outputs.signed == 'true' && format('{0}/bazr-release.jks', runner.temp) || '' }}
+          BAZR_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BAZR_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          BAZR_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          set -euo pipefail
+          GRADLE_ARGS=(-PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME" --no-daemon)
+          if [[ -n "$OTP_API_BASE_URL" ]]; then
+            GRADLE_ARGS+=(-PotpApiBaseUrl="$OTP_API_BASE_URL")
+          fi
+          if [[ "$IS_SIGNED" == "true" ]]; then
+            gradle assembleRelease "${GRADLE_ARGS[@]}"
+          else
+            gradle assembleDebug "${GRADLE_ARGS[@]}"
+          fi
+
+      - name: Verify and package APK with SHA-256 checksum
+        if: steps.changes.outputs.should_release == 'true'
+        env:
+          IS_SIGNED: ${{ steps.signing.outputs.signed }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          rm -rf release-assets
           mkdir -p release-assets
-          cp app/build/outputs/apk/debug/*.apk release-assets/bazr-tv-universal.apk
-          cd release-assets
-          sha256sum bazr-tv-universal.apk > bazr-tv-universal.apk.sha256
+
+          if [[ "$IS_SIGNED" == "true" ]]; then
+            SRC_APK="app/build/outputs/apk/release/app-release.apk"
+            test -f "$SRC_APK"
+            APKSIGNER="$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
+            "$APKSIGNER" verify --verbose "$SRC_APK"
+            ASSET_NAME="bazr-tv-universal.apk"
+            BUILD_MODE="Signed Release (R8 minified)"
+            PACKAGE_ID="ir.bazr.tv"
+            SIGNING_NOTE=""
+          else
+            SRC_APK="app/build/outputs/apk/debug/app-debug.apk"
+            test -f "$SRC_APK"
+            ASSET_NAME="bazr-tv-debug-universal.apk"
+            BUILD_MODE="Debug-Signed Preview"
+            PACKAGE_ID="ir.bazr.tv.debug"
+            SIGNING_NOTE="> **Note:** This build is signed with an ephemeral debug key (\`ir.bazr.tv.debug\`) because repository signing secrets (\`ANDROID_KEYSTORE_BASE64\`, \`ANDROID_KEYSTORE_PASSWORD\`, \`ANDROID_KEY_ALIAS\`, \`ANDROID_KEY_PASSWORD\`) are not yet configured. See \`BUILD.md\` to enable signed R8 production releases (\`ir.bazr.tv\`)."
+          fi
+
+          cp "$SRC_APK" "release-assets/$ASSET_NAME"
+          (cd release-assets && sha256sum "$ASSET_NAME" > "${ASSET_NAME}.sha256")
+          SHA256="$(awk '{print $1}' "release-assets/${ASSET_NAME}.sha256")"
+          SIZE_BYTES="$(wc -c < "release-assets/$ASSET_NAME" | tr -d ' ')"
+
+          {
+            echo "## BazR ${RELEASE_TAG}"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Version | \`${VERSION_NAME}\` (code \`${VERSION_CODE}\`) |"
+            echo "| Build Type | ${BUILD_MODE} |"
+            echo "| Package ID | \`${PACKAGE_ID}\` |"
+            echo "| Asset | \`${ASSET_NAME}\` (${SIZE_BYTES} bytes) |"
+            echo "| SHA-256 | \`${SHA256}\` |"
+            if [[ -n "$SIGNING_NOTE" ]]; then
+              echo ""
+              echo "$SIGNING_NOTE"
+            fi
+          } > release-notes.md
+
+      - name: Cleanup decoded keystore
+        if: always() && steps.signing.outputs.signed == 'true'
+        run: rm -f "$RUNNER_TEMP/bazr-release.jks"
 
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.changes.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: BazR ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          body_path: release-notes.md
           files: release-assets/*
           generate_release_notes: true
+          fail_on_unmatched_files: true
+          prerelease: ${{ inputs.prerelease == true }}

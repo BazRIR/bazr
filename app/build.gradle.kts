@@ -13,8 +13,8 @@ android {
         applicationId = "ir.bazr.tv"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull()?.takeIf { it > 0 } ?: 1
+        versionName = (project.findProperty("versionName") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: "0.1.0"
 
         buildConfigField("String", "CATALOG_URL", "\"https://bazrir.github.io/bazr/catalog.json\"")
         buildConfigField("String", "SELF_REPO", "\"BazRIR/bazr\"")
@@ -31,10 +31,34 @@ android {
         )
     }
 
+    val releaseKeystorePath = System.getenv("BAZR_KEYSTORE_FILE")?.trim().orEmpty()
+    val releaseKeystorePassword = System.getenv("BAZR_KEYSTORE_PASSWORD").orEmpty()
+    val releaseKeyAlias = System.getenv("BAZR_KEY_ALIAS")?.trim().orEmpty()
+    val releaseKeyPassword = System.getenv("BAZR_KEY_PASSWORD").orEmpty()
+    val hasReleaseSigning = releaseKeystorePath.isNotEmpty() &&
+        file(releaseKeystorePath).isFile &&
+        releaseKeystorePassword.isNotEmpty() &&
+        releaseKeyAlias.isNotEmpty() &&
+        releaseKeyPassword.isNotEmpty()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

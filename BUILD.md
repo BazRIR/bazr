@@ -109,6 +109,18 @@ gradle assembleRelease
      ```
    - ورک‌فلو `.github/workflows/validate-submission.yml` فرم‌های Issue ثبت برنامه جدید و PRها را به‌صورت خودکار بررسی می‌کند.
    - ورک‌فلو `.github/workflows/android-ci.yml` تست‌های Kotlin را اجرا و فایل Debug APK را به‌عنوان Artifact می‌سازد.
+   - ورک‌فلو `.github/workflows/release.yml` با هر Push مربوط به اپلیکیشن روی `main`، تگ‌های `v*` یا اجرای دستی (`workflow_dispatch`) به‌صورت خودکار تست‌ها را اجرا کرده، نسخه و تگ غیرقابل‌تغییر را با `scripts/resolve_release_version.py` تعیین می‌کند (`v<versionName>` یا `v<versionName>-build.<run_number>`) و فایل APK را همراه با `SHA-256` در بخش **GitHub Releases** منتشر می‌کند.
+
+### فعال‌سازی امضای رسمی Release (پیشنهادی)
+برای اینکه ریلیزهای خودکار با R8 فشرده‌سازی و با گواهی امضای ثابت (`ir.bazr.tv`) منتشر شوند تا آپدیت درون‌برنامه‌ای بدون حذف نسخه قبلی کار کند، ۴ Secret زیر را در **Settings → Secrets and variables → Actions** تعریف کنید:
+- `ANDROID_KEYSTORE_BASE64`: خروجی `base64` از فایل `.jks` اختصاصی
+- `ANDROID_KEYSTORE_PASSWORD`: رمز فایل keystore
+- `ANDROID_KEY_ALIAS`: نام alias کلید
+- `ANDROID_KEY_PASSWORD`: رمز کلید
+
+تا زمانی که این Secretها تنظیم نشده باشند، ورک‌فلو به‌صورت شفاف یک نسخه پیش‌نمایش قابل‌نصب با امضای Debug (`bazr-tv-debug-universal.apk` با شناسه `ir.bazr.tv.debug`) منتشر می‌کند و هشدار آن را در توضیحات ریلیز درج می‌نماید.
+
+*(برای انتشار یک نسخه جدید مانند `v0.2.0`، مقادیر پیش‌فرض `versionName` و `versionCode` را در `app/build.gradle.kts` افزایش دهید.)*
 
 ---
 
