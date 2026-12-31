@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0E1116" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121820"/>
+      <stop offset="100%" stop-color="#0A0D12"/>
+    </linearGradient>
+    <linearGradient id="bMainGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="32%" stop-color="#2DD4BF"/>
+      <stop offset="72%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="playAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <filter id="bGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bgBase)"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <circle cx="256" cy="256" r="215" fill="url(#bgGlow)"/>
+
+  <!-- Single unified, seamless geometric letter B with negative-space cutouts -->
+  <g filter="url(#bGlow)">
+    <path fill="url(#bMainGrad)" fill-rule="evenodd" d="
+      M 152 120
+      C 152 102.3 166.3 88 184 88
+      L 286 88
+      C 343.4 88 380 124.2 380 175
+      C 380 207.8 363.2 232.6 335.4 246.2
+      C 373.2 259.6 396 289.8 396 331
+      C 396 387.8 353.8 424 288 424
+      L 184 424
+      C 166.3 424 152 409.7 152 392
+      Z
+
+      M 222 150
+      L 222 216
+      L 278 216
+      C 300.5 216 314 202.2 314 183
+      C 314 163.8 300.5 150 278 150
+      Z
+
+      M 222 276
+      L 222 362
+      L 284 362
+      C 310.6 362 326 346.2 326 319
+      C 326 291.8 310.6 276 284 276
+      Z
+    "/>
+
+    <!-- Sharp embedded Play Chevron on top of spine center -->
+    <polygon points="184,218 242,256 184,294" fill="#0E1116"/>
+    <polygon points="193,231 230,256 193,281" fill="url(#playAccent)"/>
+  </g>
+
+  <!-- Subtle open-source node spark -->
+  <circle cx="388" cy="116" r="8" fill="#2DD4BF"/>
+  <circle cx="388" cy="116" r="16" fill="none" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1.8"/>
+</svg>

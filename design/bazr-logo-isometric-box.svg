@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="isoGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0E1116" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131922"/>
+      <stop offset="100%" stop-color="#0B0E13"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="45%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="cubeGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#tileBg)"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <circle cx="256" cy="256" r="215" fill="url(#isoGlow)"/>
+
+  <!-- Subtle Orbit Ring -->
+  <ellipse cx="256" cy="264" rx="196" ry="70" transform="rotate(-18 256 264)"
+           fill="none" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Isometric Android Box / Open-Source Package Cube -->
+  <g filter="url(#cubeGlow)">
+    <!-- Outer crisp hexagonal contour -->
+    <polygon points="256,88 402,172 402,340 256,424 110,340 110,172"
+             fill="#0E1116" stroke="#10B981" stroke-opacity="0.28" stroke-width="3"/>
+
+    <!-- Top glowing facet -->
+    <polygon points="256,96 394,176 256,256 118,176" fill="url(#topFace)"/>
+
+    <!-- Inner cutout diamond on top facet (seed / core) -->
+    <polygon points="256,142 326,182 256,222 186,182" fill="#0E1116" fill-opacity="0.22"/>
+    <polygon points="256,158 300,183 256,208 212,183" fill="#ECFEFF" fill-opacity="0.78"/>
+
+    <!-- Left dark slate face -->
+    <polygon points="118,176 256,256 256,416 118,336" fill="url(#leftFace)" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="2"/>
+
+    <!-- Right emerald face -->
+    <polygon points="256,256 394,176 394,336 256,416" fill="url(#rightFace)"/>
+
+    <!-- Perspective-aligned GitHub fork/branch glyph on left face -->
+    <path d="M162 252 L187 288 L187 346" fill="none" stroke="#2DD4BF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M214 276 L187 288" fill="none" stroke="#6EE7B7" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="162" cy="250" r="9" fill="#10B981"/>
+    <circle cx="214" cy="276" r="9" fill="#6EE7B7"/>
+    <circle cx="187" cy="348" r="10" fill="#2DD4BF"/>
+
+    <!-- Perspective-aligned Play Triangle on right face (true isometric skew) -->
+    <polygon points="298,274 360,282 298,354" fill="#0E1116" fill-opacity="0.88"/>
+    <polygon points="307,288 345,292 307,338" fill="#6EE7B7"/>
+  </g>
+
+  <!-- Crisp specular cube edges -->
+  <line x1="256" y1="256" x2="256" y2="412" stroke="#A7F3D0" stroke-opacity="0.48" stroke-width="2.5" stroke-linecap="round"/>
+  <polyline points="122,176 256,256 390,176" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Floating sparkle nodes -->
+  <circle cx="426" cy="144" r="6" fill="#2DD4BF"/>
+  <circle cx="84" cy="368" r="5" fill="#10B981" opacity="0.85"/>
+</svg>

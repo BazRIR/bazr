@@ -1,0 +1,13 @@
+{
+  "id": "sing-box",
+  "name_fa": "سینگ‌باکس (sing-box)",
+  "name_en": "sing-box",
+  "repo": "SagerNet/sing-box",
+  "package_name": "io.nekohasekai.sfa",
+  "category": "browser_network",
+  "description_fa": "پلتفرم پراکسی و شبکه قدرتمند، سبک و اوپن‌سورس با پشتیبانی از پروتکل‌های مدرن شبکه روی اندروید و اندروید باکس.",
+  "description_en": "Universal open-source proxy platform for Android supporting modern network protocols.",
+  "featured": false,
+  "tags": ["network", "proxy", "vpn", "open-source"],
+  "asset_regex": "^SFA-[0-9.]+-(arm64-v8a|armeabi-v7a|x86_64|x86|universal)\\.apk$"
+}

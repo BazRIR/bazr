@@ -1,6 +1,7 @@
 package ir.bazr.tv.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,8 +10,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -27,7 +32,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.bazr.tv.BuildConfig
+import ir.bazr.tv.domain.AppSorter
 import ir.bazr.tv.ui.components.BazrButton
+import ir.bazr.tv.ui.components.BazrConfirmDialog
 import ir.bazr.tv.ui.theme.BazrColors
 import ir.bazr.tv.viewmodel.BazrUiState
 
@@ -35,14 +42,33 @@ import ir.bazr.tv.viewmodel.BazrUiState
 fun SettingsScreen(
     uiState: BazrUiState,
     onSaveProxy: (String) -> Unit,
+    onTestProxy: (String) -> Unit,
+    onClearCache: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onOpenOnboarding: () -> Unit,
+    onOpenUnknownSources: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var draftProxy by remember { mutableStateOf(uiState.proxyPrefix) }
+    var showClearCacheDialog by remember { mutableStateOf(false) }
+
     LaunchedEffect(uiState.proxyPrefix) { draftProxy = uiState.proxyPrefix }
+
+    if (showClearCacheDialog) {
+        BazrConfirmDialog(
+            title = "پاک‌سازی کش فایل‌های APK",
+            message = "همه فایل‌های APK دانلودشده از حافظه موقت پاک می‌شوند (${AppSorter.formatBytes(uiState.cacheSizeBytes)}).",
+            confirmLabel = "پاک‌سازی",
+            isDestructive = true,
+            onConfirm = onClearCache,
+            onDismiss = { showClearCacheDialog = false },
+        )
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 28.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
@@ -58,6 +84,7 @@ fun SettingsScreen(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
                 .background(BazrColors.Surface)
+                .border(1.dp, BazrColors.BorderSubtle, RoundedCornerShape(16.dp))
                 .padding(20.dp),
         ) {
             Text(
@@ -88,13 +115,100 @@ fun SettingsScreen(
                     ),
                     modifier = Modifier.weight(1f),
                 )
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(10.dp))
                 BazrButton(label = "ذخیره", onClick = { onSaveProxy(draftProxy) })
+                Spacer(modifier = Modifier.width(8.dp))
+                if (uiState.isTestingProxy) {
+                    CircularProgressIndicator(
+                        color = BazrColors.Teal,
+                        strokeWidth = 2.5.dp,
+                        modifier = Modifier.size(26.dp),
+                    )
+                } else {
+                    BazrButton(
+                        label = "تست اتصال",
+                        onClick = { onTestProxy(draftProxy) },
+                        containerColor = BazrColors.SurfaceElevated,
+                        contentColor = BazrColors.Teal,
+                    )
+                }
             }
             if (uiState.settingsMessage != null) {
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(uiState.settingsMessage, color = BazrColors.Teal, fontSize = 12.sp)
+                Text(uiState.settingsMessage, color = BazrColors.Emerald, fontSize = 12.sp)
             }
+            if (uiState.proxyTestMessage != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = uiState.proxyTestMessage,
+                    color = if (uiState.proxyTestIsError) BazrColors.Danger else BazrColors.Teal,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(BazrColors.Surface)
+                .border(1.dp, BazrColors.BorderSubtle, RoundedCornerShape(16.dp))
+                .padding(20.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "حافظه کش فایل‌های APK",
+                    color = BazrColors.TextPrimary,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "حجم فعلی کش: ${AppSorter.formatBytes(uiState.cacheSizeBytes)}",
+                    color = BazrColors.TextSecondary,
+                    fontSize = 13.sp,
+                )
+            }
+            BazrButton(
+                label = "پاک‌سازی کش",
+                onClick = { showClearCacheDialog = true },
+                containerColor = BazrColors.SurfaceElevated,
+                contentColor = BazrColors.TextPrimary,
+                enabled = uiState.cacheSizeBytes > 0L,
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(BazrColors.Surface)
+                .border(1.dp, BazrColors.BorderSubtle, RoundedCornerShape(16.dp))
+                .padding(20.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "مجوز نصب از منابع ناشناخته",
+                    color = BazrColors.TextPrimary,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = if (uiState.canInstallUnknownApps) "وضعیت: فعال" else "وضعیت: غیرفعال (برای نصب برنامه‌ها فعال کنید)",
+                    color = if (uiState.canInstallUnknownApps) BazrColors.Emerald else BazrColors.Warning,
+                    fontSize = 13.sp,
+                )
+            }
+            BazrButton(
+                label = "تنظیمات مجوز",
+                onClick = onOpenUnknownSources,
+                containerColor = BazrColors.SurfaceElevated,
+                contentColor = BazrColors.TextPrimary,
+            )
         }
 
         Column(
@@ -102,12 +216,29 @@ fun SettingsScreen(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
                 .background(BazrColors.Surface)
+                .border(1.dp, BazrColors.BorderSubtle, RoundedCornerShape(16.dp))
                 .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             InfoRow("نسخه بازآر", BuildConfig.VERSION_NAME)
             InfoRow("مخزن منبع", BuildConfig.SELF_REPO)
+            InfoRow("آخرین همگام‌سازی کاتالوگ", AppSorter.formatIsoDate(uiState.catalogGeneratedAt).ifBlank { "نامشخص" })
             InfoRow("معماری پردازنده باکس", uiState.supportedAbis.joinToString("، "))
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BazrButton(
+                    label = "درباره بازآر و وضعیت کاتالوگ",
+                    onClick = onOpenAbout,
+                    containerColor = BazrColors.SurfaceElevated,
+                    contentColor = BazrColors.Teal,
+                )
+                BazrButton(
+                    label = "مشاهده راهنمای شروع",
+                    onClick = onOpenOnboarding,
+                    containerColor = BazrColors.SurfaceElevated,
+                    contentColor = BazrColors.TextPrimary,
+                )
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:52:09Z",
+  "generated_at": "2026-12-31T04:33:13Z",
   "source_repo": "BazRIR/bazr",
   "categories": [
     {
@@ -24,7 +24,39 @@
       "name_fa": "آموزش"
     }
   ],
+  "announcement": null,
+  "project_contributors": [],
   "apps": [
+    {
+      "id": "arc-launcher",
+      "name_fa": "آرک لانچر (Arc Launcher)",
+      "name_en": "Arc Launcher",
+      "repo": "meddouribadis/arclauncher",
+      "package_name": "com.omeda.arc",
+      "category": "tools",
+      "description_fa": "لانچر سبک، مدرن و اوپن‌سورس برای اندروید تی‌وی با صفحه اصلی بدون تبلیغات، پس‌زمینه دلخواه و محافظ صفحه OLED.",
+      "description_en": "Clean open-source Android TV launcher based on FLauncher with custom wallpapers, OLED protection, and ad-free home screen.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "meddouribadis",
+        "name": "meddouribadis",
+        "avatar_url": null,
+        "html_url": "https://github.com/meddouribadis",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "launcher",
+        "tv",
+        "ad-free",
+        "home"
+      ],
+      "latest_release": null
+    },
     {
       "id": "smarttube",
       "name_fa": "اسمارت‌تیوب",
@@ -146,6 +178,37 @@
       "latest_release": null
     },
     {
+      "id": "freemovie-tv",
+      "name_fa": "فیری مووی تی‌وی",
+      "name_en": "FreeMovie TV",
+      "repo": "FreeMovieIR/freemovie-android-tv",
+      "package_name": "ir.freemovie.tv",
+      "category": "media",
+      "description_fa": "اپلیکیشن نیتیو، آزاد و متن‌باز اندروید تی‌وی برای تماشا و دانلود مستقیم فیلم و سریال با پلیر داخلی Media3، زیرنویس فارسی و ریموت گوشی بدون تبلیغات.",
+      "description_en": "Native open-source Android TV app for streaming and downloading movies and series with Media3 ExoPlayer, Persian subtitles, and local phone remote.",
+      "icon_url": "https://raw.githubusercontent.com/FreeMovieIR/freemovie-android-tv/main/assets/generated/ic_launcher_art.png",
+      "banner_url": "https://raw.githubusercontent.com/FreeMovieIR/freemovie-android-tv/main/assets/generated/tv_banner.png",
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "FreeMovieIR",
+        "name": "FreeMovieIR",
+        "avatar_url": null,
+        "html_url": "https://github.com/FreeMovieIR",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "movies",
+        "series",
+        "streaming",
+        "persian",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
       "id": "localsend",
       "name_fa": "لوکال‌سند",
       "name_en": "LocalSend",
@@ -201,6 +264,37 @@
         "gaming",
         "streaming",
         "gamepad",
+        "tv"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "nova-video-player",
+      "name_fa": "نوا ویدیو پلیر (Nova)",
+      "name_en": "Nova Video Player",
+      "repo": "nova-video-player/aos-AVP",
+      "package_name": "org.courville.nova",
+      "category": "media",
+      "description_fa": "پخش‌کننده اوپن‌سورس ویدیو مخصوص اندروید تی‌وی و اندروید باکس با پشتیبانی از SMB/DLNA، زیرنویس و دریافت خودکار پوستر فیلم و سریال.",
+      "description_en": "Open-source video player built for Android TV with SMB/DLNA network playback, subtitles, and automatic metadata scraping.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": true,
+      "stars": 0,
+      "creator": {
+        "login": "nova-video-player",
+        "name": "nova-video-player",
+        "avatar_url": null,
+        "html_url": "https://github.com/nova-video-player",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "player",
+        "video",
+        "subtitle",
+        "smb",
         "tv"
       ],
       "latest_release": null
@@ -416,6 +510,36 @@
       "latest_release": null
     },
     {
+      "id": "sing-box",
+      "name_fa": "سینگ‌باکس (sing-box)",
+      "name_en": "sing-box",
+      "repo": "SagerNet/sing-box",
+      "package_name": "io.nekohasekai.sfa",
+      "category": "browser_network",
+      "description_fa": "پلتفرم پراکسی و شبکه قدرتمند، سبک و اوپن‌سورس با پشتیبانی از پروتکل‌های مدرن شبکه روی اندروید و اندروید باکس.",
+      "description_en": "Universal open-source proxy platform for Android supporting modern network protocols.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "SagerNet",
+        "name": "SagerNet",
+        "avatar_url": null,
+        "html_url": "https://github.com/SagerNet",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "network",
+        "proxy",
+        "vpn",
+        "open-source"
+      ],
+      "latest_release": null
+    },
+    {
       "id": "libretube",
       "name_fa": "لیبرتیوب (LibreTube)",
       "name_en": "LibreTube",
@@ -472,6 +596,36 @@
         "smb",
         "ftp",
         "manager"
+      ],
+      "latest_release": null
+    },
+    {
+      "id": "neo-store",
+      "name_fa": "نئو استور (Neo Store)",
+      "name_en": "Neo Store",
+      "repo": "NeoApplications/Neo-Store",
+      "package_name": "com.machiav3lli.fdroid",
+      "category": "tools",
+      "description_fa": "کلاینت مدرن و اوپن‌سورس برای فروشگاه F-Droid با رابط کاربری سریع و امکان دریافت و به‌روزرسانی برنامه‌های آزاد.",
+      "description_en": "Modern open-source F-Droid client with a fast UI and full repository management.",
+      "icon_url": null,
+      "banner_url": null,
+      "featured": false,
+      "stars": 0,
+      "creator": {
+        "login": "NeoApplications",
+        "name": "NeoApplications",
+        "avatar_url": null,
+        "html_url": "https://github.com/NeoApplications",
+        "is_primary": true,
+        "contributions": 0
+      },
+      "contributors": [],
+      "tags": [
+        "store",
+        "fdroid",
+        "open-source",
+        "updater"
       ],
       "latest_release": null
     },

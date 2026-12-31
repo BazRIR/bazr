@@ -23,6 +23,12 @@ android {
             "SUBMIT_APP_URL",
             "\"https://github.com/BazRIR/bazr/issues/new?template=submit-app.yml\""
         )
+        val otpApiBaseUrl = (project.findProperty("otpApiBaseUrl") as String?)?.trim().orEmpty()
+        buildConfigField(
+            "String",
+            "OTP_API_BASE_URL",
+            "\"${otpApiBaseUrl.replace("\"", "\\\"")}\""
+        )
     }
 
     buildTypes {

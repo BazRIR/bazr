@@ -5,8 +5,11 @@ import ir.bazr.tv.data.model.CatalogApp
 import ir.bazr.tv.data.model.CatalogDocument
 import ir.bazr.tv.data.model.CreatorInfo
 import ir.bazr.tv.data.model.GitHubContributorResponse
+import ir.bazr.tv.data.model.GitHubPullRequestResponse
 import ir.bazr.tv.data.model.GitHubReleaseResponse
 import ir.bazr.tv.data.model.GitHubRepoResponse
+import ir.bazr.tv.data.model.GitHubUserResponse
+import ir.bazr.tv.data.model.ProjectContributor
 import ir.bazr.tv.data.model.ReleaseInfo
 import ir.bazr.tv.domain.AbiSelector
 import ir.bazr.tv.domain.ProxyUrlRewriter
@@ -127,6 +130,103 @@ class BazrApiClient(
                 latestRelease = release,
                 isCustom = true,
             )
+        }
+
+    suspend fun fetchProjectContributors(
+        repo: String,
+        proxyPrefix: String,
+        maxPages: Int = 3,
+    ): List<ProjectContributor> = withContext(Dispatchers.IO) {
+        val pulls = mutableListOf<GitHubPullRequestResponse>()
+        for (page in 1..maxPages) {
+            val url = ProxyUrlRewriter.rewrite(
+                "https://api.github.com/repos/$repo/pulls?state=all&per_page=100&page=$page",
+                proxyPrefix,
+            )
+            val batch = json.decodeFromString(
+                kotlinx.serialization.builtins.ListSerializer(GitHubPullRequestResponse.serializer()),
+                getString(url),
+            )
+            if (batch.isEmpty()) break
+            pulls.addAll(batch)
+            if (batch.size < 100) break
+        }
+
+        data class MutableStats(
+            val login: String,
+            val avatarUrl: String?,
+            val htmlUrl: String,
+            var prCount: Int = 0,
+            var mergedPrCount: Int = 0,
+        )
+
+        val stats = linkedMapOf<String, MutableStats>()
+        for (pr in pulls) {
+            val user = pr.user ?: continue
+            val login = user.login.trim()
+            if (login.isEmpty()) continue
+            if (user.type.equals("Bot", ignoreCase = true) || login.endsWith("[bot]", ignoreCase = true)) {
+                continue
+            }
+            val key = login.lowercase()
+            val entry = stats.getOrPut(key) {
+                MutableStats(
+                    login = login,
+                    avatarUrl = user.avatarUrl,
+                    htmlUrl = user.htmlUrl?.ifBlank { "https://github.com/$login" }
+                        ?: "https://github.com/$login",
+                )
+            }
+            entry.prCount += 1
+            if (!pr.mergedAt.isNullOrBlank()) {
+                entry.mergedPrCount += 1
+            }
+        }
+
+        val resolved = stats.values.map { entry ->
+            val displayName = runCatching {
+                val userUrl = ProxyUrlRewriter.rewrite(
+                    "https://api.github.com/users/${entry.login}",
+                    proxyPrefix,
+                )
+                val profile = json.decodeFromString(GitHubUserResponse.serializer(), getString(userUrl))
+                profile.name?.trim().orEmpty().ifBlank { entry.login }
+            }.getOrDefault(entry.login)
+
+            ProjectContributor(
+                login = entry.login,
+                name = displayName,
+                avatarUrl = entry.avatarUrl,
+                htmlUrl = entry.htmlUrl,
+                prCount = entry.prCount,
+                mergedPrCount = entry.mergedPrCount,
+            )
+        }
+
+        resolved.sortedWith(
+            compareByDescending<ProjectContributor> { it.prCount }
+                .thenByDescending { it.mergedPrCount }
+                .thenBy { it.login.lowercase() }
+        )
+    }
+
+    suspend fun testConnection(targetUrl: String, proxyPrefix: String): Result<Long> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val url = ProxyUrlRewriter.rewrite(targetUrl, proxyPrefix)
+                val start = System.currentTimeMillis()
+                val request = Request.Builder()
+                    .url(url)
+                    .head()
+                    .header("User-Agent", "BazR-TV/0.1")
+                    .build()
+                httpClient.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful && response.code != 405) {
+                        throw IOException("کد پاسخ ناموفق: ${response.code}")
+                    }
+                }
+                System.currentTimeMillis() - start
+            }
         }
 
     private fun getString(url: String): String {

@@ -14,11 +14,12 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from validate_catalog import validate_directory
+from validate_catalog import ANNOUNCEMENT_PATH, validate_announcement_file, validate_directory
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "catalog" / "apps"
@@ -74,7 +75,26 @@ def parse_sha256_from_digest(digest: str | None) -> str | None:
     return None
 
 
-def extract_release(release_data: dict, asset_regex: str | None = None) -> dict | None:
+def is_allowed_release_url(url: str, repo: str | None = None) -> bool:
+    """Allow only HTTPS release asset URLs hosted on github.com for the expected repo."""
+    if not isinstance(url, str):
+        return False
+    parsed = urllib.parse.urlparse(url.strip())
+    if parsed.scheme.lower() != "https" or parsed.hostname is None:
+        return False
+    if parsed.hostname.lower() != "github.com":
+        return False
+    path = parsed.path
+    if ".." in path:
+        return False
+    if repo:
+        expected_prefix = f"/{repo.strip().strip('/').lower()}/releases/"
+        return path.lower().startswith(expected_prefix)
+    parts = [p for p in path.split("/") if p]
+    return len(parts) >= 4 and parts[2].lower() == "releases"
+
+
+def extract_release(release_data: dict, asset_regex: str | None = None, repo: str | None = None) -> dict | None:
     """Convert a GitHub release payload into BazR's compact ReleaseInfo dict."""
     if not isinstance(release_data, dict):
         return None
@@ -89,7 +109,7 @@ def extract_release(release_data: dict, asset_regex: str | None = None) -> dict 
         if pattern and not pattern.search(name):
             continue
         download_url = item.get("browser_download_url")
-        if not download_url:
+        if not download_url or not is_allowed_release_url(download_url, repo=repo):
             continue
         assets.append(
             {
@@ -127,14 +147,14 @@ def fetch_latest_release(repo: str, include_prerelease: bool, asset_regex: str |
         if isinstance(data, list):
             for rel in data:
                 if not rel.get("draft"):
-                    parsed = extract_release(rel, asset_regex)
+                    parsed = extract_release(rel, asset_regex, repo=repo)
                     if parsed and parsed["assets"]:
                         return parsed
         return None
 
     url = f"https://api.github.com/repos/{repo}/releases/latest"
     data = github_get_json(url, token)
-    return extract_release(data, asset_regex) if isinstance(data, dict) else None
+    return extract_release(data, asset_regex, repo=repo) if isinstance(data, dict) else None
 
 
 def fallback_creator(repo: str) -> dict:
@@ -212,6 +232,90 @@ def fetch_repo_contributors(repo: str, primary_login: str, token: str | None) ->
     return extract_contributors(data, primary_login) if isinstance(data, list) else []
 
 
+def aggregate_project_contributors(pulls: list, user_names: dict[str, str] | None = None) -> list[dict]:
+    """Aggregate human PR contributors ranked by total PR count (desc), then merged PR count (desc)."""
+    if not isinstance(pulls, list):
+        return []
+
+    names_map = {k.lower(): v for k, v in (user_names or {}).items() if v}
+    stats: dict[str, dict] = {}
+
+    for pr in pulls:
+        if not isinstance(pr, dict):
+            continue
+        user = pr.get("user")
+        if not isinstance(user, dict):
+            continue
+        login = str(user.get("login") or "").strip()
+        if not login:
+            continue
+        if user.get("type") == "Bot" or login.lower().endswith("[bot]"):
+            continue
+
+        key = login.lower()
+        if key not in stats:
+            display_name = str(names_map.get(key) or user.get("name") or login).strip() or login
+            stats[key] = {
+                "login": login,
+                "name": display_name,
+                "avatar_url": user.get("avatar_url"),
+                "html_url": user.get("html_url") or f"https://github.com/{login}",
+                "pr_count": 0,
+                "merged_pr_count": 0,
+            }
+
+        stats[key]["pr_count"] += 1
+        if pr.get("merged_at"):
+            stats[key]["merged_pr_count"] += 1
+
+    return sorted(
+        stats.values(),
+        key=lambda item: (-item["pr_count"], -item["merged_pr_count"], item["login"].lower()),
+    )
+
+
+def fetch_user_display_name(login: str, token: str | None) -> str:
+    """Fetch a GitHub user's profile display name, falling back to login."""
+    url = f"https://api.github.com/users/{login}"
+    data = github_get_json(url, token)
+    if isinstance(data, dict):
+        name = str(data.get("name") or "").strip()
+        if name:
+            return name
+    return login
+
+
+def fetch_project_contributors(
+    repo: str = "BazRIR/bazr",
+    token: str | None = None,
+    max_pages: int = 5,
+) -> list[dict]:
+    """Fetch all pull requests for the project repo and rank human contributors by PR count."""
+    pulls: list[dict] = []
+    for page in range(1, max_pages + 1):
+        url = f"https://api.github.com/repos/{repo}/pulls?state=all&per_page=100&page={page}"
+        batch = github_get_json(url, token)
+        if not isinstance(batch, list) or not batch:
+            break
+        pulls.extend(batch)
+        if len(batch) < 100:
+            break
+
+    ranked = aggregate_project_contributors(pulls)
+    if not ranked:
+        return []
+
+    user_names: dict[str, str] = {}
+    for item in ranked:
+        login = item["login"]
+        try:
+            user_names[login] = fetch_user_display_name(login, token)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError):
+            user_names[login] = login
+
+    return aggregate_project_contributors(pulls, user_names=user_names)
+
+
 def sort_apps_by_stars(apps: list[dict]) -> list[dict]:
     """Sort apps descending by GitHub stars (tie-break: featured desc, name_fa asc)."""
     return sorted(
@@ -220,10 +324,42 @@ def sort_apps_by_stars(apps: list[dict]) -> list[dict]:
     )
 
 
-def build_catalog(apps_dir: Path = APPS_DIR, offline: bool = False, token: str | None = None) -> dict:
+def load_active_announcement(announcement_path: Path = ANNOUNCEMENT_PATH) -> dict | None:
+    """Load and validate catalog/announcement.json, returning it only when enabled."""
+    if not announcement_path.exists():
+        return None
+    ann_errors = validate_announcement_file(announcement_path)
+    if ann_errors:
+        raise ValueError(f"Announcement validation failed: {'; '.join(ann_errors)}")
+    data = json.loads(announcement_path.read_text(encoding="utf-8"))
+    if not data.get("enabled", False):
+        return None
+    result: dict = {
+        "id": data["id"].strip(),
+        "enabled": True,
+        "title": data["title"].strip(),
+        "message": data["message"].strip(),
+        "type": data["type"],
+    }
+    if data.get("created_at"):
+        result["created_at"] = str(data["created_at"]).strip()
+    if data.get("action_label"):
+        result["action_label"] = str(data["action_label"]).strip()
+    if data.get("action_url"):
+        result["action_url"] = str(data["action_url"]).strip()
+    return result
+
+
+def build_catalog(
+    apps_dir: Path = APPS_DIR,
+    offline: bool = False,
+    token: str | None = None,
+    announcement_path: Path = ANNOUNCEMENT_PATH,
+) -> dict:
     count, errors = validate_directory(apps_dir)
     if errors:
         raise ValueError(f"Catalog validation failed ({len(errors)} error(s)): {'; '.join(errors)}")
+    announcement = load_active_announcement(announcement_path)
 
     apps: list[dict] = []
     for path in sorted(apps_dir.glob("*.json")):
@@ -274,11 +410,20 @@ def build_catalog(apps_dir: Path = APPS_DIR, offline: bool = False, token: str |
         )
 
     apps = sort_apps_by_stars(apps)
+    project_contributors: list[dict] = []
+    if not offline:
+        try:
+            project_contributors = fetch_project_contributors("BazRIR/bazr", token=token)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError) as exc:
+            print(f"WARNING: failed to fetch project contributors: {exc}", file=sys.stderr)
+
     return {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "source_repo": "BazRIR/bazr",
         "categories": CATEGORIES,
+        "announcement": announcement,
+        "project_contributors": project_contributors,
         "apps": apps,
     }
 

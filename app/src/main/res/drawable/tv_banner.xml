@@ -1,21 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="320dp"
     android:height="180dp"
     android:viewportWidth="320"
     android:viewportHeight="180">
-    <path
-        android:fillColor="#0E1116"
-        android:pathData="M0,0h320v180h-320z" />
-    <path
-        android:fillColor="#14322B"
-        android:pathData="M0,0h320v180h-160z" />
-    <path
-        android:fillColor="#10B981"
-        android:pathData="M116,52h88c9,0 16,7 16,16v44c0,9 -7,16 -16,16h-88c-9,0 -16,-7 -16,-16V68C100,59 107,52 116,52z" />
-    <path
-        android:fillColor="#0E1116"
-        android:pathData="M132,74h56v36h-56z" />
-    <path
-        android:fillColor="#2DD4BF"
-        android:pathData="M150,82l24,10l-24,10z" />
+
+    <!-- 16:9 dark obsidian background -->
+    <path android:pathData="M0,0 L320,0 L320,180 L0,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FF131922" android:offset="0" />
+                <item android:color="#FF0E1116" android:offset="0.55" />
+                <item android:color="#FF090C10" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft ambient radial emerald glow -->
+    <path android:pathData="M0,0 L320,0 L320,180 L0,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="160"
+                android:centerY="90"
+                android:gradientRadius="140"
+                android:type="radial">
+                <item android:color="#4010B981" android:offset="0" />
+                <item android:color="#142DD4BF" android:offset="0.5" />
+                <item android:color="#000E1116" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top thin emerald accent line -->
+    <path android:pathData="M0,0 L320,0 L320,2.5 L0,2.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="0"
+                android:type="linear">
+                <item android:color="#0010B981" android:offset="0" />
+                <item android:color="#CC2DD4BF" android:offset="0.5" />
+                <item android:color="#0010B981" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Centered BazR Bazaar TV Emblem (scaled 0.24 from 512x512) -->
+    <group
+        android:translateX="98.5"
+        android:translateY="28.5"
+        android:scaleX="0.24"
+        android:scaleY="0.24">
+
+        <!-- Outer icon card -->
+        <path
+            android:pathData="M112,0 L400,0 C461.86,0 512,50.14 512,112 L512,400 C512,461.86 461.86,512 400,512 L112,512 C50.14,512 0,461.86 0,400 L0,112 C0,50.14 50.14,0 112,0 Z"
+            android:fillColor="#FF101720"
+            android:strokeColor="#482DD4BF"
+            android:strokeWidth="6" />
+
+        <!-- Handle -->
+        <path
+            android:pathData="M188,166 L188,128 C188,94 217,72 256,72 C295,72 324,94 324,128 L324,166"
+            android:fillColor="#00000000"
+            android:strokeLineCap="round"
+            android:strokeWidth="26">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="188"
+                    android:startY="72"
+                    android:endX="324"
+                    android:endY="166"
+                    android:type="linear">
+                    <item android:color="#FF6EE7B7" android:offset="0" />
+                    <item android:color="#FF2DD4BF" android:offset="0.45" />
+                    <item android:color="#FF10B981" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- TV bezel -->
+        <path android:pathData="M136,160 L376,160 C403.61,160 426,182.39 426,210 L426,342 C426,369.61 403.61,392 376,392 L136,392 C108.39,392 86,369.61 86,342 L86,210 C86,182.39 108.39,160 136,160 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="86"
+                    android:startY="160"
+                    android:endX="426"
+                    android:endY="392"
+                    android:type="linear">
+                    <item android:color="#FF6EE7B7" android:offset="0" />
+                    <item android:color="#FF2DD4BF" android:offset="0.4" />
+                    <item android:color="#FF10B981" android:offset="0.75" />
+                    <item android:color="#FF059669" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Inner screen -->
+        <path
+            android:fillColor="#FF0E1419"
+            android:pathData="M144,186 L368,186 C385.67,186 400,200.33 400,218 L400,334 C400,351.67 385.67,366 368,366 L144,366 C126.33,366 112,351.67 112,334 L112,218 C112,200.33 126.33,186 144,186 Z" />
+
+        <!-- Downward play arrow -->
+        <path
+            android:fillColor="#FF2DD4BF"
+            android:pathData="M210,228 L302,228 C312,228 317,239 310,247 L264,297 C260,302 252,302 248,297 L202,247 C195,239 200,228 210,228 Z" />
+
+        <!-- Release chevron -->
+        <path
+            android:pathData="M204,298 L256,344 L308,298"
+            android:fillColor="#00000000"
+            android:strokeColor="#FF6EE7B7"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="20" />
+
+        <!-- Stand accent bar -->
+        <path
+            android:fillColor="#8010B981"
+            android:pathData="M203,410 L309,410 C312.87,410 316,413.13 316,417 C316,420.87 312.87,424 309,424 L203,424 C199.13,424 196,420.87 196,417 C196,413.13 199.13,410 203,410 Z" />
+    </group>
 </vector>

@@ -9,8 +9,43 @@ data class CatalogDocument(
     @SerialName("generated_at") val generatedAt: String = "",
     @SerialName("source_repo") val sourceRepo: String = "BazRIR/bazr",
     val categories: List<CategoryEntry> = emptyList(),
+    val announcement: CatalogAnnouncement? = null,
+    @SerialName("project_contributors") val projectContributors: List<ProjectContributor> = emptyList(),
     val apps: List<CatalogApp> = emptyList(),
 )
+
+@Serializable
+data class CatalogAnnouncement(
+    val id: String = "",
+    val enabled: Boolean = false,
+    val title: String = "",
+    val message: String = "",
+    val type: String = "info",
+    @SerialName("created_at") val createdAt: String? = null,
+    @SerialName("action_label") val actionLabel: String? = null,
+    @SerialName("action_url") val actionUrl: String? = null,
+)
+
+@Serializable
+data class ProjectContributor(
+    val login: String,
+    val name: String = "",
+    @SerialName("avatar_url") val avatarUrl: String? = null,
+    @SerialName("html_url") val htmlUrl: String = "",
+    @SerialName("pr_count") val prCount: Int = 0,
+    @SerialName("merged_pr_count") val mergedPrCount: Int = 0,
+) {
+    val displayName: String get() = name.ifBlank { login }
+
+    fun toCreatorInfo(): CreatorInfo = CreatorInfo(
+        login = login,
+        name = displayName,
+        avatarUrl = avatarUrl,
+        htmlUrl = htmlUrl.ifBlank { "https://github.com/$login" },
+        isPrimary = false,
+        contributions = prCount,
+    )
+}
 
 @Serializable
 data class CategoryEntry(
@@ -130,4 +165,24 @@ data class GitHubContributorResponse(
     @SerialName("avatar_url") val avatarUrl: String? = null,
     @SerialName("html_url") val htmlUrl: String? = null,
     val contributions: Int = 0,
+)
+
+@Serializable
+data class GitHubPullRequestResponse(
+    val user: GitHubPullUserResponse? = null,
+    @SerialName("merged_at") val mergedAt: String? = null,
+)
+
+@Serializable
+data class GitHubPullUserResponse(
+    val login: String = "",
+    val type: String = "User",
+    @SerialName("avatar_url") val avatarUrl: String? = null,
+    @SerialName("html_url") val htmlUrl: String? = null,
+)
+
+@Serializable
+data class GitHubUserResponse(
+    val login: String = "",
+    val name: String? = null,
 )

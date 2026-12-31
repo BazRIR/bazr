@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bazr-otp-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "OTP_LENGTH": "5",
+    "OTP_TTL_SEC": "120",
+    "OTP_RESEND_COOLDOWN_SEC": "60",
+    "OTP_MAX_ATTEMPTS": "5",
+    "OTP_HOURLY_PHONE_LIMIT": "5",
+    "OTP_HOURLY_IP_LIMIT": "15",
+    "SMS_IR_CODE_PARAM": "CODE",
+    "ALLOWED_ORIGIN": "*"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OTP_KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ]
+}

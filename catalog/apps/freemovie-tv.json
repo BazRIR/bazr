@@ -1,0 +1,15 @@
+{
+  "id": "freemovie-tv",
+  "name_fa": "فیری مووی تی‌وی",
+  "name_en": "FreeMovie TV",
+  "repo": "FreeMovieIR/freemovie-android-tv",
+  "package_name": "ir.freemovie.tv",
+  "category": "media",
+  "description_fa": "اپلیکیشن نیتیو، آزاد و متن‌باز اندروید تی‌وی برای تماشا و دانلود مستقیم فیلم و سریال با پلیر داخلی Media3، زیرنویس فارسی و ریموت گوشی بدون تبلیغات.",
+  "description_en": "Native open-source Android TV app for streaming and downloading movies and series with Media3 ExoPlayer, Persian subtitles, and local phone remote.",
+  "icon_url": "https://raw.githubusercontent.com/FreeMovieIR/freemovie-android-tv/main/assets/generated/ic_launcher_art.png",
+  "banner_url": "https://raw.githubusercontent.com/FreeMovieIR/freemovie-android-tv/main/assets/generated/tv_banner.png",
+  "featured": true,
+  "tags": ["movies", "series", "streaming", "persian", "tv"],
+  "asset_regex": "^freemovie-tv-.*\\.apk$"
+}

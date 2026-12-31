@@ -45,4 +45,10 @@ class ApkInstaller(private val context: Context) {
         context.startActivity(intent)
         return true
     }
+
+    fun uninstallApp(packageName: String) {
+        val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+    }
 }

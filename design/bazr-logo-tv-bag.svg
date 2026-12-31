@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0E1116" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111720"/>
+      <stop offset="100%" stop-color="#0A0D12"/>
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#2DD4BF"/>
+      <stop offset="75%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132624"/>
+      <stop offset="55%" stop-color="#0E1419"/>
+      <stop offset="100%" stop-color="#0B1116"/>
+    </linearGradient>
+    <linearGradient id="glyphGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="45%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="innerGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Icon Rounded Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <circle cx="256" cy="264" r="215" fill="url(#ambient)"/>
+
+  <!-- Bazaar Bag Handle fused cleanly into TV Frame -->
+  <g filter="url(#glow)">
+    <path d="M188 166 L188 128 C188 94 217 72 256 72 C295 72 324 94 324 128 L324 166"
+          fill="none" stroke="url(#frameGrad)" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- Widescreen TV Bezel -->
+    <rect x="86" y="160" width="340" height="232" rx="50" fill="url(#frameGrad)"/>
+
+    <!-- Recessed Dark Obsidian Screen -->
+    <rect x="112" y="186" width="288" height="180" rx="32" fill="url(#screenGrad)"/>
+  </g>
+
+  <!-- Subtle diagonal glass sheen on screen -->
+  <path d="M144 186 L252 186 L158 366 L112 366 L112 218 C112 200 126 186 144 186 Z"
+        fill="#FFFFFF" fill-opacity="0.035"/>
+
+  <!-- TV Minimal Stand Foot Accent -->
+  <rect x="196" y="410" width="120" height="14" rx="7" fill="#10B981" fill-opacity="0.45"/>
+
+  <!-- Centered Play-Download Release Mark -->
+  <g filter="url(#innerGlow)">
+    <!-- Rounded Downward Play Arrow -->
+    <path d="M210 228 L302 228 C312 228 317 239 310 247 L264 297 C260 302 252 302 248 297 L202 247 C195 239 200 228 210 228 Z"
+          fill="url(#glyphGrad)"/>
+    <!-- Crisp Release Chevron Underneath -->
+    <path d="M204 298 L256 344 L308 298"
+          fill="none" stroke="url(#glyphGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Handle specular highlight -->
+  <path d="M192 122 C196 96 222 76 256 76 C290 76 316 96 320 122"
+        fill="none" stroke="#ECFEFF" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round"/>
+</svg>

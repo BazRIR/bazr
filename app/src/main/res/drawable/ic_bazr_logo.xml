@@ -1,21 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Deep obsidian rounded tile background -->
+    <path android:pathData="M112,0 L400,0 C461.86,0 512,50.14 512,112 L512,400 C512,461.86 461.86,512 400,512 L112,512 C50.14,512 0,461.86 0,400 L0,112 C0,50.14 50.14,0 112,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="512"
+                android:endY="512"
+                android:type="linear">
+                <item android:color="#FF111720" android:offset="0" />
+                <item android:color="#FF0A0D12" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle inner border highlight -->
     <path
-        android:fillColor="#0E1116"
-        android:pathData="M0,0h108v108h-108z" />
+        android:pathData="M112,3 L400,3 C460.2,3 509,51.8 509,112 L509,400 C509,460.2 460.2,509 400,509 L112,509 C51.8,509 3,460.2 3,400 L3,112 C3,51.8 51.8,3 112,3 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#1AFFFFFF"
+        android:strokeWidth="2" />
+
+    <!-- Ambient emerald radial glow -->
+    <path android:pathData="M256,49 A215,215 0 1,0 256,479 A215,215 0 1,0 256,49 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="256"
+                android:centerY="264"
+                android:gradientRadius="215"
+                android:type="radial">
+                <item android:color="#4D10B981" android:offset="0" />
+                <item android:color="#142DD4BF" android:offset="0.55" />
+                <item android:color="#000E1116" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Bazaar bag handle fused cleanly into TV frame -->
     <path
-        android:fillColor="#10B981"
-        android:pathData="M24,24h60c6,0 10,4 10,10v40c0,6 -4,10 -10,10H24c-6,0 -10,-4 -10,-10V34C14,28 18,24 24,24z" />
+        android:pathData="M188,166 L188,128 C188,94 217,72 256,72 C295,72 324,94 324,128 L324,166"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="26">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="188"
+                android:startY="72"
+                android:endX="324"
+                android:endY="166"
+                android:type="linear">
+                <item android:color="#FF6EE7B7" android:offset="0" />
+                <item android:color="#FF2DD4BF" android:offset="0.45" />
+                <item android:color="#FF10B981" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Handle specular highlight -->
     <path
-        android:fillColor="#0E1116"
-        android:pathData="M34,42h40v28H34z" />
+        android:pathData="M192,122 C196,96 222,76 256,76 C290,76 316,96 320,122"
+        android:fillColor="#00000000"
+        android:strokeColor="#6BECFEFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+
+    <!-- Widescreen TV bezel -->
+    <path android:pathData="M136,160 L376,160 C403.61,160 426,182.39 426,210 L426,342 C426,369.61 403.61,392 376,392 L136,392 C108.39,392 86,369.61 86,342 L86,210 C86,182.39 108.39,160 136,160 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="86"
+                android:startY="160"
+                android:endX="426"
+                android:endY="392"
+                android:type="linear">
+                <item android:color="#FF6EE7B7" android:offset="0" />
+                <item android:color="#FF2DD4BF" android:offset="0.40" />
+                <item android:color="#FF10B981" android:offset="0.75" />
+                <item android:color="#FF059669" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Recessed dark obsidian screen -->
+    <path android:pathData="M144,186 L368,186 C385.67,186 400,200.33 400,218 L400,334 C400,351.67 385.67,366 368,366 L144,366 C126.33,366 112,351.67 112,334 L112,218 C112,200.33 126.33,186 144,186 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="112"
+                android:startY="186"
+                android:endX="400"
+                android:endY="366"
+                android:type="linear">
+                <item android:color="#FF132624" android:offset="0" />
+                <item android:color="#FF0E1419" android:offset="0.55" />
+                <item android:color="#FF0B1116" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle diagonal glass sheen on screen -->
     <path
-        android:fillColor="#2DD4BF"
-        android:pathData="M44,42v-4c0,-6 4.5,-10 10,-10s10,4 10,10v4h-5v-4c0,-3 -2.2,-5 -5,-5s-5,2 -5,5v4z" />
+        android:fillColor="#09FFFFFF"
+        android:pathData="M144,186 L252,186 L158,366 L112,366 L112,218 C112,200 126,186 144,186 Z" />
+
+    <!-- Rounded downward play/download arrow -->
+    <path android:pathData="M210,228 L302,228 C312,228 317,239 310,247 L264,297 C260,302 252,302 248,297 L202,247 C195,239 200,228 210,228 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="256"
+                android:startY="228"
+                android:endX="256"
+                android:endY="302"
+                android:type="linear">
+                <item android:color="#FFA7F3D0" android:offset="0" />
+                <item android:color="#FF2DD4BF" android:offset="0.45" />
+                <item android:color="#FF10B981" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Release chevron underneath -->
     <path
-        android:fillColor="#10B981"
-        android:pathData="M49,51l12,6l-12,6z" />
+        android:pathData="M204,298 L256,344 L308,298"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="20">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="256"
+                android:startY="298"
+                android:endX="256"
+                android:endY="344"
+                android:type="linear">
+                <item android:color="#FFA7F3D0" android:offset="0" />
+                <item android:color="#FF2DD4BF" android:offset="0.5" />
+                <item android:color="#FF10B981" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Minimal TV stand accent bar -->
+    <path
+        android:fillColor="#7310B981"
+        android:pathData="M203,410 L309,410 C312.87,410 316,413.13 316,417 C316,420.87 312.87,424 309,424 L203,424 C199.13,424 196,420.87 196,417 C196,413.13 199.13,410 203,410 Z" />
 </vector>

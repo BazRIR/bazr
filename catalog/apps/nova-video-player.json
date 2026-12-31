@@ -1,0 +1,12 @@
+{
+  "id": "nova-video-player",
+  "name_fa": "نوا ویدیو پلیر (Nova)",
+  "name_en": "Nova Video Player",
+  "repo": "nova-video-player/aos-AVP",
+  "package_name": "org.courville.nova",
+  "category": "media",
+  "description_fa": "پخش‌کننده اوپن‌سورس ویدیو مخصوص اندروید تی‌وی و اندروید باکس با پشتیبانی از SMB/DLNA، زیرنویس و دریافت خودکار پوستر فیلم و سریال.",
+  "description_en": "Open-source video player built for Android TV with SMB/DLNA network playback, subtitles, and automatic metadata scraping.",
+  "featured": true,
+  "tags": ["player", "video", "subtitle", "smb", "tv"]
+}

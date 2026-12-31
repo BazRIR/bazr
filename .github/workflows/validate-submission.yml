@@ -51,16 +51,53 @@ jobs:
             const repo = match[1].replace(/\.git$/, "");
             const [owner, name] = repo.split("/");
             try {
+              const repoInfo = await github.rest.repos.get({ owner, repo: name });
               const rel = await github.rest.repos.getLatestRelease({ owner, repo: name });
               const apks = (rel.data.assets || []).filter(a => a.name.toLowerCase().endsWith(".apk"));
+              const hashedApks = apks.filter(a => typeof a.digest === "string" && a.digest.toLowerCase().startsWith("sha256:"));
+
+              const warnings = [];
+              const createdAt = new Date(repoInfo.data.created_at);
+              const ageDays = Math.floor((Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24));
+              if (ageDays < 30) {
+                warnings.push(`مخزن تازه ساخته‌شده است (${ageDays} روز از ایجاد آن می‌گذرد).`);
+              }
+              if ((repoInfo.data.stargazers_count || 0) < 10) {
+                warnings.push(`تعداد استار کم است (${repoInfo.data.stargazers_count || 0} ستاره).`);
+              }
+              if (repoInfo.data.archived) {
+                warnings.push("مخزن آرشیو (Archived) شده است.");
+              }
+              if (repoInfo.data.fork) {
+                warnings.push("این مخزن یک Fork است؛ لطفاً از اصالت آن نسبت به پروژه اصلی اطمینان حاصل کنید.");
+              }
+              if (!repoInfo.data.license) {
+                warnings.push("لایسنس اوپن‌سورس برای مخزن تعریف نشده است.");
+              }
+              if (apks.length > 0 && hashedApks.length < apks.length) {
+                warnings.push(`${apks.length - hashedApks.length} فایل APK فاقد مقدار SHA-256 (digest) در GitHub Release است.`);
+              }
+
               const summary = apks.length > 0
-                ? `✅ مخزن \`${repo}\` معتبر است! آخرین نسخه: \`${rel.data.tag_name}\` (${apks.length} فایل APK یافت شد).`
+                ? `✅ مخزن \`${repo}\` معتبر است! آخرین نسخه: \`${rel.data.tag_name}\` (${apks.length} فایل APK یافت شد، ${hashedApks.length} مورد دارای SHA-256).`
                 : `⚠️ مخزن \`${repo}\` پیدا شد (نسخه \`${rel.data.tag_name}\`) اما فایل \`.apk\` در آخرین ریلیز وجود ندارد.`;
+
+              const metaLines = [
+                `- ستاره‌ها: \`${repoInfo.data.stargazers_count || 0}\``,
+                `- سن مخزن: \`${ageDays}\` روز`,
+                `- لایسنس: \`${repoInfo.data.license ? repoInfo.data.license.spdx_id || repoInfo.data.license.name : "ندارد"}\``,
+                `- وضعیت: \`${repoInfo.data.fork ? "Fork" : "Original"}${repoInfo.data.archived ? " / Archived" : ""}\``,
+              ].join("\n");
+
+              const warningBlock = warnings.length > 0
+                ? `\n\n### ⚠️ هشدارهای امنیتی برای بررسی نگهدارنده\n${warnings.map(w => `- ${w}`).join("\n")}`
+                : "\n\n✅ هشدار امنیتی اولیه شناسایی نشد.";
+
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: context.issue.number,
-                body: `${summary}\n\nمنتظر بررسی و تأیید نگهدارندگان باشید.`
+                body: `${summary}\n\n${metaLines}${warningBlock}\n\nمنتظر بررسی دستی کد، امضای APK و تأیید نگهدارندگان باشید.`
               });
             } catch (err) {
               await github.rest.issues.createComment({

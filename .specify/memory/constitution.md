@@ -2,8 +2,8 @@
 
 ## Core Principles
 
-### I. Zero-Server Open Catalog (NON-NEGOTIABLE)
-All public app listings live in this Git repository (`catalog/apps/*.json`). GitHub Actions automatically fetches the latest release metadata and APK assets from upstream GitHub repositories and publishes a static `catalog.json` to GitHub Pages (`https://bazrir.github.io/bazr/catalog.json`). The Android TV client MUST work without any proprietary backend server, account, or paid hosting.
+### I. Zero-Server Open Catalog (with Scoped OTP Gate)
+All public app listings live in this Git repository (`catalog/apps/*.json`). GitHub Actions automatically fetches the latest release metadata and APK assets from upstream GitHub repositories and publishes a static `catalog.json` to GitHub Pages (`https://bazrir.github.io/bazr/catalog.json`). Browsing, searching, downloading, updating, and adding local custom GitHub repositories MUST work without any proprietary backend server, account, or paid hosting. Only **public catalog submission** may require an external SMS OTP verification Worker (`sms.ir`) so SMS credentials never reside in the client APK.
 
 ### II. TV-First D-Pad Ergonomics & RTL Persian UX
 Every screen, dialog, card, and action MUST be designed for 10-foot viewing on Android TV / Android Box devices controlled exclusively by a D-Pad remote (no touch dependency). All UI text MUST use Persian (RTL) in MVP with Vazirmatn typography and clear focus rings, high contrast, and smooth focus animations. String resources MUST stay centralized in `strings.xml` for future localization.
@@ -37,4 +37,4 @@ APK selection MUST match the device's `Build.SUPPORTED_ABIS` order (`arm64-v8a`,
 
 This constitution supersedes ad-hoc design choices. Amendments require updating this file, bumping the version, and documenting the rationale in the commit or PR.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
+**Version**: 1.1.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-31

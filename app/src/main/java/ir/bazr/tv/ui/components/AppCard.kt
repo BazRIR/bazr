@@ -1,12 +1,18 @@
 package ir.bazr.tv.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,20 +31,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
 import ir.bazr.tv.data.model.CatalogApp
 import ir.bazr.tv.data.model.InstalledAppStatus
@@ -52,26 +56,50 @@ fun AppCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(targetValue = if (focused) 1.05f else 1f, label = "cardScale")
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val isHighlighted = isFocused || isHovered
+
+    val scale by animateFloatAsState(
+        targetValue = when {
+            isPressed -> 0.98f
+            isHighlighted -> 1.045f
+            else -> 1f
+        },
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioNoBouncy),
+        label = "cardScale",
+    )
     val bgColor by animateColorAsState(
-        targetValue = if (focused) BazrColors.CardFocused else BazrColors.Surface,
+        targetValue = if (isHighlighted) BazrColors.CardFocused else BazrColors.Surface,
+        animationSpec = tween(140),
         label = "cardBg",
     )
-    val borderColor = if (focused) BazrColors.Emerald else BazrColors.BorderSubtle
+    val borderColor by animateColorAsState(
+        targetValue = if (isHighlighted) BazrColors.EmeraldFocused else BazrColors.BorderSubtle,
+        animationSpec = tween(140),
+        label = "cardBorder",
+    )
     val shape = RoundedCornerShape(16.dp)
 
     Column(
         modifier = modifier
+            .zIndex(if (isHighlighted) 1f else 0f)
             .width(220.dp)
             .height(176.dp)
-            .scale(scale)
-            .onFocusChanged { focused = it.isFocused }
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clip(shape)
             .background(bgColor)
-            .border(BorderStroke(if (focused) 2.5.dp else 1.dp, borderColor), shape)
-            .focusable()
-            .clickable(onClick = onClick)
+            .border(BorderStroke(if (isHighlighted) 2.5.dp else 1.dp, borderColor), shape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick,
+            )
             .padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {

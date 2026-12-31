@@ -7,12 +7,13 @@ on:
     branches: [main]
     paths:
       - "catalog/apps/**"
+      - "catalog/announcement.json"
       - "catalog/schema/**"
       - "scripts/**"
       - ".github/workflows/catalog-build.yml"
   workflow_dispatch:
 
-# Publish static catalog.json with stars, primary creator, contributors, and latest APK assets.
+# Publish static catalog.json with stars, primary creator, contributors, project PR contributors, and latest APK assets.
 
 permissions:
   contents: read

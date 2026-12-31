@@ -1,0 +1,8 @@
+{
+  "id": "welcome-announcement-1",
+  "enabled": false,
+  "title": "اطلاعیه نمونه بازآر",
+  "message": "برای ارسال اطلاعیه جدید به کاربران، مقدار id را تغییر دهید، متن را ویرایش کنید و enabled را برابر true قرار دهید.",
+  "type": "info",
+  "created_at": "2026-12-31"
+}

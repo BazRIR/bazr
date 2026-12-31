@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="heroGlow" cx="72%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.26"/>
+      <stop offset="45%" stop-color="#2DD4BF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0E1116" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bannerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131922"/>
+      <stop offset="55%" stop-color="#0E1116"/>
+      <stop offset="100%" stop-color="#090C10"/>
+    </linearGradient>
+    <linearGradient id="emeraldMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="42%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <pattern id="gridDots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2DD4BF" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="markGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 16:9 TV Banner Background -->
+  <rect width="1280" height="720" fill="url(#bannerBg)"/>
+  <rect width="1280" height="720" fill="url(#gridDots)"/>
+  <rect width="1280" height="720" fill="url(#heroGlow)"/>
+
+  <!-- Top accent line -->
+  <rect x="0" y="0" width="1280" height="4" fill="url(#emeraldMark)" opacity="0.65"/>
+
+  <!-- Emblem Mark on Right (RTL balanced) -->
+  <g transform="translate(748, 152) scale(0.82)" filter="url(#markGlow)">
+    <rect width="512" height="512" rx="112" fill="#101720" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="3"/>
+    <!-- Handle -->
+    <path d="M188 166 L188 128 C188 94 217 72 256 72 C295 72 324 94 324 128 L324 166"
+          fill="none" stroke="url(#emeraldMark)" stroke-width="26" stroke-linecap="round"/>
+    <!-- TV Frame -->
+    <rect x="86" y="160" width="340" height="232" rx="50" fill="url(#emeraldMark)"/>
+    <!-- Dark Screen -->
+    <rect x="112" y="186" width="288" height="180" rx="32" fill="#0E1419"/>
+    <!-- Play Download Glyph -->
+    <path d="M210 228 L302 228 C312 228 317 239 310 247 L264 297 C260 302 252 302 248 297 L202 247 C195 239 200 228 210 228 Z"
+          fill="url(#emeraldMark)"/>
+    <path d="M204 298 L256 344 L308 298"
+          fill="none" stroke="url(#emeraldMark)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="196" y="410" width="120" height="14" rx="7" fill="#10B981" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Brand Wordmark Left Side -->
+  <g transform="translate(112, 232)">
+    <!-- Pill badge -->
+    <rect x="0" y="0" width="292" height="42" rx="21" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="24" cy="21" r="5" fill="#2DD4BF"/>
+    <text x="42" y="27" fill="#6EE7B7" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1.2">OPEN-SOURCE TV STORE</text>
+
+    <!-- Main Latin Wordmark -->
+    <text x="0" y="168" fill="url(#wordmarkGrad)" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="126" font-weight="800" letter-spacing="-3">Baz<tspan fill="#2DD4BF">R</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="4" y="226" fill="#94A3B8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="500">GitHub Releases for Android TV</text>
+  </g>
+</svg>

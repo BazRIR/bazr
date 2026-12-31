@@ -1,0 +1,12 @@
+{
+  "id": "neo-store",
+  "name_fa": "نئو استور (Neo Store)",
+  "name_en": "Neo Store",
+  "repo": "NeoApplications/Neo-Store",
+  "package_name": "com.machiav3lli.fdroid",
+  "category": "tools",
+  "description_fa": "کلاینت مدرن و اوپن‌سورس برای فروشگاه F-Droid با رابط کاربری سریع و امکان دریافت و به‌روزرسانی برنامه‌های آزاد.",
+  "description_en": "Modern open-source F-Droid client with a fast UI and full repository management.",
+  "featured": false,
+  "tags": ["store", "fdroid", "open-source", "updater"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arc-launcher",
+  "name_fa": "آرک لانچر (Arc Launcher)",
+  "name_en": "Arc Launcher",
+  "repo": "meddouribadis/arclauncher",
+  "package_name": "com.omeda.arc",
+  "category": "tools",
+  "description_fa": "لانچر سبک، مدرن و اوپن‌سورس برای اندروید تی‌وی با صفحه اصلی بدون تبلیغات، پس‌زمینه دلخواه و محافظ صفحه OLED.",
+  "description_en": "Clean open-source Android TV launcher based on FLauncher with custom wallpapers, OLED protection, and ad-free home screen.",
+  "featured": true,
+  "tags": ["launcher", "tv", "ad-free", "home"]
+}

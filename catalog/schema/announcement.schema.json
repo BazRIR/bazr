@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bazrir.github.io/bazr/schema/announcement.schema.json",
+  "title": "BazR Announcement",
+  "description": "Optional one-time announcement shown to Android TV users on app launch.",
+  "type": "object",
+  "required": ["id", "enabled", "title", "message", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Unique identifier. Change this value whenever publishing a new announcement."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Set to true to publish this announcement inside catalog.json."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "type": {
+      "type": "string",
+      "enum": ["info", "update", "warning", "important"]
+    },
+    "created_at": {
+      "type": "string",
+      "description": "Optional ISO date string (e.g. 2026-12-31)."
+    },
+    "action_label": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "action_url": {
+      "type": "string",
+      "pattern": "^https://.+",
+      "description": "Optional HTTPS URL rendered as a QR code for scanning with a phone."
+    }
+  }
+}

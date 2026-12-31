@@ -5,36 +5,50 @@
 
     <string name="nav_home">خانه</string>
     <string name="nav_search">جستجو</string>
+    <string name="nav_installed">نصب‌شده‌ها</string>
     <string name="nav_updates">به‌روزرسانی‌ها</string>
     <string name="nav_add">افزودن برنامه</string>
     <string name="nav_settings">تنظیمات</string>
+    <string name="nav_creators">سازندگان</string>
 
     <string name="featured_title">پیشنهاد بازآر</string>
     <string name="all_apps_title">همه برنامه‌ها</string>
     <string name="custom_repos_title">ریپوهای شخصی</string>
+    <string name="see_all">مشاهده همه</string>
     <string name="offline_banner">حالت آفلاین: نمایش آخرین لیست ذخیره‌شده</string>
     <string name="retry">تلاش مجدد</string>
     <string name="refresh">به‌روزرسانی لیست</string>
 
     <string name="action_install">نصب</string>
     <string name="action_update">به‌روزرسانی</string>
+    <string name="action_update_all">به‌روزرسانی همه</string>
     <string name="action_open">باز کردن</string>
+    <string name="action_uninstall">حذف برنامه</string>
     <string name="action_back">بازگشت</string>
     <string name="action_cancel">لغو</string>
     <string name="action_save">ذخیره</string>
     <string name="action_remove">حذف</string>
     <string name="action_add_repo">افزودن مخزن</string>
+    <string name="action_clear">پاک کردن</string>
+    <string name="action_test_proxy">تست اتصال</string>
+    <string name="action_clear_cache">پاک‌سازی کش APK</string>
 
     <string name="search_hint">نام فارسی، انگلیسی یا مخزن گیت‌هاب را بنویسید…</string>
     <string name="search_empty">برنامه‌ای با این عبارت پیدا نشد.</string>
+
+    <string name="installed_title">برنامه‌های نصب‌شده</string>
+    <string name="installed_empty_title">هنوز برنامه‌ای از بازآر نصب نشده</string>
+    <string name="installed_empty_subtitle">از بخش خانه یا جستجو برنامه‌های اوپن‌سورس اندروید تی‌وی را نصب کنید تا اینجا مدیریت شوند.</string>
 
     <string name="updates_empty">همه برنامه‌های شما به‌روز هستند.</string>
     <string name="self_update_title">نسخه جدید بازآر آماده است</string>
 
     <string name="add_qr_title">ثبت برنامه در کاتالوگ عمومی</string>
-    <string name="add_qr_subtitle">این QR Code را با گوشی اسکن کنید و لینک گیت‌هاب برنامه را بفرستید.</string>
+    <string name="add_qr_subtitle">این QR Code را با گوشی اسکن کنید و لینک گیت‌هاب برنامه را برای همه کاربران بازآر ثبت کنید.</string>
     <string name="add_local_title">افزودن فوری ریپوی شخصی</string>
     <string name="add_local_hint">مثال: yuliskov/SmartTube یا لینک کامل گیت‌هاب</string>
+    <string name="add_local_empty_title">هنوز ریپوی شخصی ثبت نشده</string>
+    <string name="add_local_empty_subtitle">آدرس هر مخزن گیت‌هاب دارای فایل APK را وارد کنید تا آخرین نسخه آن مستقیماً اضافه شود.</string>
 
     <string name="settings_proxy_title">پروکسی / میرور گیت‌هاب (اختیاری)</string>
     <string name="settings_proxy_subtitle">برای دانلود پایدار در اینترنت‌های محدود می‌توانید آدرس پیشوند پروکسی (HTTPS) را وارد کنید.</string>
@@ -43,6 +57,29 @@
     <string name="settings_version_label">نسخه بازآر</string>
     <string name="settings_saved">تنظیمات ذخیره شد.</string>
 
+    <string name="about_title">درباره بازآر و وضعیت کاتالوگ</string>
+    <string name="creators_hero_title">سازندگان و معرفی بازآر</string>
+    <string name="creators_hero_subtitle">فروشگاه اوپن‌سورس، بدون سرور و رایگان اندروید تی‌وی • مجوز MIT</string>
+    <string name="founder_section_title">بنیان‌گذار و توسعه‌دهنده اصلی</string>
+    <string name="founder_role_badge">سازنده اصلی</string>
+    <string name="founder_bio">طراحی و توسعه هسته بازآر برای ارائه یک استور سبک، سریع، فارسی (RTL) و بدون نیاز به سرور اختصاصی روی اندروید باکس و Android TV با اتصال مستقیم به GitHub Releases.</string>
+    <string name="founder_qr_caption">پروفایل گیت‌هاب</string>
+    <string name="contributors_title">مشارکت‌کنندگان پروژه در گیت‌هاب</string>
+    <string name="contributors_subtitle">رتبه‌بندی‌شده بر اساس تعداد Pull Request (PR) در مخزن بازآر</string>
+    <string name="contributors_empty_title">مشارکت شما هم می‌تواند اینجا باشد</string>
+    <string name="contributors_empty_subtitle">با ارسال Pull Request در مخزن گیت‌هاب BazRIR/bazr، نام و آواتار شما به‌صورت خودکار در این لیست نمایش داده می‌شود.</string>
+    <string name="contribute_title">مخزن گیت‌هاب و مشارکت در توسعه</string>
+    <string name="contribute_subtitle">برای مشاهده کد منبع، گزارش باگ یا ارسال Pull Request این کد را با گوشی اسکن کنید.</string>
+    <string name="onboarding_title">به بازآر خوش آمدید</string>
+    <string name="onboarding_subtitle">فروشگاه اوپن‌سورس و بدون سرور برنامه‌های اندروید تی‌وی متصل به GitHub Releases</string>
+
     <string name="no_apk_available">در آخرین ریلیز این مخزن فایل APK پیدا نشد.</string>
     <string name="unknown_sources_hint">برای نصب برنامه، اجازه «نصب از منابع ناشناخته» را برای بازآر فعال کنید.</string>
+
+    <string name="announcement_badge_info">اطلاعیه</string>
+    <string name="announcement_badge_update">به‌روزرسانی</string>
+    <string name="announcement_badge_warning">هشدار</string>
+    <string name="announcement_badge_important">مهم</string>
+    <string name="announcement_dismiss">متوجه شدم</string>
+    <string name="announcement_qr_caption">برای مشاهده جزئیات با گوشی اسکن کنید</string>
 </resources>
