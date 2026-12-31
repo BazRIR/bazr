@@ -20,14 +20,14 @@
 
 ## دانلود نسخه اندروید تی‌وی (APK)
 
-- **[دریافت آخرین نسخه از GitHub Releases](https://github.com/BazRIR/bazr/releases/latest)** *(به‌صورت خودکار توسط GitHub Actions ساخته و همراه با چک‌سام `SHA-256` منتشر می‌شود)*
-- **لینک مستقیم نسخه پیش‌نمایش فعلی (`v0.1.0-build.3`):** [bazr-tv-debug-universal.apk](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-debug-universal.apk) · [SHA-256](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-debug-universal.apk.sha256)
+- **[دریافت آخرین نسخه از GitHub Releases](https://github.com/BazRIR/bazr/releases/latest)** *(نسخه رسمی امضاشده با R8، ساخته‌شده به‌صورت خودکار توسط GitHub Actions همراه با چک‌سام `SHA-256`)*
+- **لینک مستقیم آخرین فایل APK (`ir.bazr.tv` — حدود ۲ مگابایت):** [bazr-tv-universal.apk](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-universal.apk) · [SHA-256](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-universal.apk.sha256)
 - برای نصب سریع از طریق `adb` روی اندروید باکس:
   ```bash
   adb connect <BOX_IP>:5555
-  adb install -r bazr-tv-debug-universal.apk
+  adb install -r bazr-tv-universal.apk
   ```
-- پس از ثبت کلید امضای اختصاصی در Secretهای گیت‌هاب (`BUILD.md`)، فایل `bazr-tv-universal.apk` (نسخه بهینه‌شده با R8 و شناسه `ir.bazr.tv`) به‌صورت خودکار جایگزین می‌شود.
+- بازآر به‌صورت خودکار نسخه‌های جدیدتر را مستقیماً از **GitHub Releases (`BazRIR/bazr`)** بررسی کرده، `SHA-256` و امضای دیجیتال را راستی‌آزمایی می‌کند و بدون حذف نسخه قبلی به‌روزرسانی می‌شود.
 
 ---
 
