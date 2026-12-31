@@ -8,4 +8,4 @@
 - [x] T006 Upgrade `BazrViewModel.kt` (`SelfUpdateState`, `checkSelfUpdate`, `pendingInstallAppId` resume, error propagation)
 - [x] T007 Upgrade `UpdatesScreen.kt`, `SettingsScreen.kt`, `BazrApp.kt`, and `strings.xml`
 - [x] T008 Run Android unit tests, debug build, Python catalog tests, re-index `codebase-memory-mcp`
-- [ ] T009 Commit, push to `origin main`, and confirm CI + automated `v0.1.0-build.2` GitHub Release
+- [x] T009 Commit, push to `origin main`, and confirm CI + automated `v0.1.0-build.2` GitHub Release
