@@ -13,8 +13,8 @@ android {
         applicationId = "ir.bazr.tv"
         minSdk = 24
         targetSdk = 34
-        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull()?.takeIf { it > 0 } ?: 1
-        versionName = (project.findProperty("versionName") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: "0.1.0"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull()?.takeIf { it > 0 } ?: 4
+        versionName = (project.findProperty("versionName") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: "0.2.0"
 
         buildConfigField("String", "CATALOG_URL", "\"https://bazrir.github.io/bazr/catalog.json\"")
         buildConfigField("String", "SELF_REPO", "\"BazRIR/bazr\"")
