@@ -9,6 +9,7 @@
 **فروشگاه اوپن‌سورس برنامه‌های اندروید باکس و Android TV — متصل به GitHub Releases**
 
 [![Stitch Design](https://img.shields.io/badge/Design-Stitch%20Project-10B981?style=for-the-badge)](https://stitch.google.com/projects/16765995708104267659)
+[![Latest Release](https://img.shields.io/github/v/release/BazRIR/bazr?style=for-the-badge&color=10B981&label=Download)](https://github.com/BazRIR/bazr/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2DD4BF?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%20TV%207%2B-161B22?style=for-the-badge)](#امکانات-و-گزینهها)
 
@@ -16,6 +17,17 @@
 
 > **طراحی رابط کاربری (UI/UX):** مشاهده پیش‌نمایش کامل صفحات ۱۶:۹ اندروید تی‌وی در [پروژه Stitch بازآر](https://stitch.google.com/projects/16765995708104267659)
 > *(نکته: برای مشاهده لینک توسط عموم، دسترسی پروژه در Stitch را روی Public/Anyone with the link قرار دهید.)*
+
+## دانلود نسخه اندروید تی‌وی (APK)
+
+- **[دریافت آخرین نسخه از GitHub Releases](https://github.com/BazRIR/bazr/releases/latest)** *(به‌صورت خودکار توسط GitHub Actions ساخته و همراه با چک‌سام `SHA-256` منتشر می‌شود)*
+- **لینک مستقیم نسخه پیش‌نمایش فعلی (`v0.1.0-build.3`):** [bazr-tv-debug-universal.apk](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-debug-universal.apk) · [SHA-256](https://github.com/BazRIR/bazr/releases/latest/download/bazr-tv-debug-universal.apk.sha256)
+- برای نصب سریع از طریق `adb` روی اندروید باکس:
+  ```bash
+  adb connect <BOX_IP>:5555
+  adb install -r bazr-tv-debug-universal.apk
+  ```
+- پس از ثبت کلید امضای اختصاصی در Secretهای گیت‌هاب (`BUILD.md`)، فایل `bazr-tv-universal.apk` (نسخه بهینه‌شده با R8 و شناسه `ir.bazr.tv`) به‌صورت خودکار جایگزین می‌شود.
 
 ---
 
